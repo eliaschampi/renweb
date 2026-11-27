@@ -298,5 +298,15 @@
 	"Medium: labels and table names": "Medium: etiquetas y nombres en tablas",
 	"Semibold: small headings": "Semibold: encabezados pequeños",
 	"Bold: strong emphasis": "Bold: énfasis fuerte",
-	"Something went wrong": "Algo salió mal"
+	"Something went wrong": "Algo salió mal",
+	"Due date": "Fecha de entrega",
+	"The value is a YYYY-MM-DD string.": "El valor es un texto YYYY-MM-DD.",
+	"Stay": "Estadía",
+	"Visit": "Visita",
+	"Weekdays in December and January.": "Días hábiles de diciembre y enero.",
+	"Delivery day": "Día de entrega",
+	"Campaign dates": "Fechas de la campaña",
+	"Start time": "Hora de inicio",
+	"Appointment": "Cita",
+	"Mornings, every 15 minutes.": "Mañanas, cada 15 minutos."
 }

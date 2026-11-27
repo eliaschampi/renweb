@@ -8,8 +8,8 @@ export default {
 		es: ['Filtrar informes y listados por fecha']
 	},
 	avoid: {
-		en: ['One single date: use Input with type date'],
-		es: ['Una sola fecha: usa Input con type date']
+		en: ['One date, or a range in a single field: use DatePicker'],
+		es: ['Una fecha, o un rango en un solo campo: usa DatePicker']
 	},
 	sections: [
 		{

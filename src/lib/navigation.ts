@@ -41,6 +41,9 @@ import Search from '@lucide/svelte/icons/search';
 import Tags from '@lucide/svelte/icons/tags';
 import SlidersHorizontal from '@lucide/svelte/icons/sliders-horizontal';
 import CalendarRange from '@lucide/svelte/icons/calendar-range';
+import CalendarDays from '@lucide/svelte/icons/calendar-days';
+import CalendarIcon from '@lucide/svelte/icons/calendar';
+import Clock from '@lucide/svelte/icons/clock';
 import Upload from '@lucide/svelte/icons/upload';
 import UserRound from '@lucide/svelte/icons/user-round';
 import Gauge from '@lucide/svelte/icons/gauge';
@@ -159,6 +162,18 @@ export const COMPONENT_GROUPS: readonly NavGroup[] = [
 			component('slider', 'Slider', SlidersHorizontal, {
 				en: 'Choose a rough value inside a range.',
 				es: 'Elige un valor aproximado dentro de un rango.'
+			}),
+			component('date-picker', 'DatePicker', CalendarDays, {
+				en: 'A date or a date range in one field, picked on a calendar.',
+				es: 'Una fecha o un rango de fechas en un campo, elegidos en un calendario.'
+			}),
+			component('calendar', 'Calendar', CalendarIcon, {
+				en: 'A month grid always in view, for one date or a range.',
+				es: 'Una cuadrícula del mes siempre a la vista, para una fecha o un rango.'
+			}),
+			component('time-picker', 'TimePicker', Clock, {
+				en: 'A time of day from a list at a fixed interval.',
+				es: 'Una hora del día de una lista con un intervalo fijo.'
 			}),
 			component('date-range-filter', 'DateRangeFilter', CalendarRange, {
 				en: 'Two dates that filter reports and lists.',
