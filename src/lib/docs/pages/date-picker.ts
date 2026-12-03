@@ -12,12 +12,10 @@ export default {
 	},
 	avoid: {
 		en: [
-			'A date filter with an apply button: use DateRangeFilter',
 			'A calendar that stays in view: use Calendar',
 			'Typing a date quickly, such as a birth date: use Input with type date'
 		],
 		es: [
-			'Un filtro de fechas con botón de aplicar: usa DateRangeFilter',
 			'Un calendario siempre a la vista: usa Calendar',
 			'Escribir una fecha rápido, como una fecha de nacimiento: usa Input con type date'
 		]
@@ -42,6 +40,15 @@ export default {
 			demo: 'Range'
 		},
 		{
+			id: 'month',
+			title: { en: 'A month', es: 'Un mes' },
+			text: {
+				en: 'With type month, the calendar shows the months of a year and the value is a YYYY-MM string, the same as a native month input. It also works with range, min and max.',
+				es: 'Con type month, el calendario muestra los meses de un año y el valor es un texto YYYY-MM, igual que un input de mes nativo. También funciona con range, min y max.'
+			},
+			demo: 'Month'
+		},
+		{
 			id: 'limits',
 			title: { en: 'Limits and blocked days', es: 'Límites y días bloqueados' },
 			text: {
@@ -52,6 +59,15 @@ export default {
 		}
 	],
 	props: [
+		{
+			name: 'type',
+			type: "'date' | 'month'",
+			default: "'date'",
+			text: {
+				en: 'Pick days as YYYY-MM-DD, or months as YYYY-MM on a month grid.',
+				es: 'Elige días como YYYY-MM-DD, o meses como YYYY-MM en una cuadrícula de meses.'
+			}
+		},
 		{
 			name: 'value',
 			type: 'string',

@@ -33,6 +33,15 @@ export default {
 	],
 	props: [
 		{
+			name: 'type',
+			type: "'date' | 'month'",
+			default: "'date'",
+			text: {
+				en: 'Pick days as YYYY-MM-DD, or months as YYYY-MM on a month grid.',
+				es: 'Elige días como YYYY-MM-DD, o meses como YYYY-MM en una cuadrícula de meses.'
+			}
+		},
+		{
 			name: 'value',
 			type: 'string',
 			default: "''",

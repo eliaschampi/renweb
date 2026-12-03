@@ -12,8 +12,8 @@ importers:
         specifier: ^1.59.0
         version: 1.59.0(svelte@5.57.2)
       '@renui/svelte':
-        specifier: ^2.1.0
-        version: 2.1.0(svelte@5.57.2)
+        specifier: ^2.2.0
+        version: 2.2.0(svelte@5.57.2)
     devDependencies:
       '@sveltejs/adapter-static':
         specifier: ^3.0.10
@@ -75,8 +75,8 @@ packages:
   '@polka/url@1.0.0-next.29':
     resolution: {integrity: sha512-wwQAWhWSuHaag8c4q/KN/vCoeOJYshAIvMQwD4GpSb3OiZklFfvAgmj0VCBBImRpuF/aFgIRzllXlVX93Jevww==}
 
-  '@renui/svelte@2.1.0':
-    resolution: {integrity: sha512-veLy6VYMhxGIcIpNWXoJsrigj8ONKF+BqzD1jG1WNo8CvNtBuQ7B+4twPfUfkylX1B5E5NxutkXy9MH1nhw53w==}
+  '@renui/svelte@2.2.0':
+    resolution: {integrity: sha512-U3Givss/Syp3X02x0guQ17IqEcz4nY6AM6ShThQg9Teont+go1yyQYydhO/Ncs4T66Cz7qw8oN+Ds+s+ZflXVQ==}
     peerDependencies:
       svelte: ^5.56.4
 
@@ -553,7 +553,7 @@ snapshots:
 
   '@polka/url@1.0.0-next.29': {}
 
-  '@renui/svelte@2.1.0(svelte@5.57.2)':
+  '@renui/svelte@2.2.0(svelte@5.57.2)':
     dependencies:
       '@lucide/svelte': 1.59.0(svelte@5.57.2)
       esm-env: 1.2.2
