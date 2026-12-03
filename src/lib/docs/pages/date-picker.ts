@@ -40,6 +40,15 @@ export default {
 			demo: 'Range'
 		},
 		{
+			id: 'month',
+			title: { en: 'A month', es: 'Un mes' },
+			text: {
+				en: 'With type month, the calendar shows the months of a year and the value is a YYYY-MM string, the same as a native month input. It also works with range, min and max.',
+				es: 'Con type month, el calendario muestra los meses de un año y el valor es un texto YYYY-MM, igual que un input de mes nativo. También funciona con range, min y max.'
+			},
+			demo: 'Month'
+		},
+		{
 			id: 'limits',
 			title: { en: 'Limits and blocked days', es: 'Límites y días bloqueados' },
 			text: {
