@@ -12,12 +12,10 @@ export default {
 	},
 	avoid: {
 		en: [
-			'A date filter with an apply button: use DateRangeFilter',
 			'A calendar that stays in view: use Calendar',
 			'Typing a date quickly, such as a birth date: use Input with type date'
 		],
 		es: [
-			'Un filtro de fechas con botón de aplicar: usa DateRangeFilter',
 			'Un calendario siempre a la vista: usa Calendar',
 			'Escribir una fecha rápido, como una fecha de nacimiento: usa Input con type date'
 		]
@@ -52,6 +50,15 @@ export default {
 		}
 	],
 	props: [
+		{
+			name: 'type',
+			type: "'date' | 'month'",
+			default: "'date'",
+			text: {
+				en: 'Pick days as YYYY-MM-DD, or months as YYYY-MM on a month grid.',
+				es: 'Elige días como YYYY-MM-DD, o meses como YYYY-MM en una cuadrícula de meses.'
+			}
+		},
 		{
 			name: 'value',
 			type: 'string',

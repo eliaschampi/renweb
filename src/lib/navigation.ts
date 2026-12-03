@@ -40,7 +40,6 @@ import CircleDot from '@lucide/svelte/icons/circle-dot';
 import Search from '@lucide/svelte/icons/search';
 import Tags from '@lucide/svelte/icons/tags';
 import SlidersHorizontal from '@lucide/svelte/icons/sliders-horizontal';
-import CalendarRange from '@lucide/svelte/icons/calendar-range';
 import CalendarDays from '@lucide/svelte/icons/calendar-days';
 import CalendarIcon from '@lucide/svelte/icons/calendar';
 import Clock from '@lucide/svelte/icons/clock';
@@ -174,10 +173,6 @@ export const COMPONENT_GROUPS: readonly NavGroup[] = [
 			component('time-picker', 'TimePicker', Clock, {
 				en: 'A time of day from a list at a fixed interval.',
 				es: 'Una hora del día de una lista con un intervalo fijo.'
-			}),
-			component('date-range-filter', 'DateRangeFilter', CalendarRange, {
-				en: 'Two dates that filter reports and lists.',
-				es: 'Dos fechas que filtran informes y listados.'
 			}),
 			component('file-upload', 'FileUpload', Upload, {
 				en: 'Choose files with validation and a list of what was added.',
