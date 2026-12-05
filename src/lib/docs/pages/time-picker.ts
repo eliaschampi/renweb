@@ -4,20 +4,20 @@ import type { Doc } from '../types';
 export default {
 	importLine: `import { TimePicker } from '@renui/svelte';`,
 	use: {
-		en: ['A time slot, such as an appointment or a class'],
-		es: ['Un horario, como una cita o una clase']
+		en: ['An exact local time for an appointment'],
+		es: ['Una hora local exacta para una cita']
 	},
 	avoid: {
-		en: ['An exact minute: use Input with type time'],
-		es: ['Un minuto exacto: usa Input con type time']
+		en: ['A fixed list of appointment slots. Use Select.'],
+		es: ['Una lista cerrada de turnos. Usa Select.']
 	},
 	sections: [
 		{
 			id: 'basic',
 			title: { en: 'Times of day', es: 'Horas del día' },
 			text: {
-				en: 'A Select of times every 30 minutes, shown in the locale, with a 12 or 24-hour clock. The value is an HH:MM string in 24-hour time, the same as a native time input. The list opens centered on the chosen time.',
-				es: 'Un Select de horas cada 30 minutos, mostradas según el idioma, con reloj de 12 o 24 horas. El valor es un texto HH:MM en formato de 24 horas, igual que un input de hora nativo. La lista se abre centrada en la hora elegida.'
+				en: 'The native time field follows the device clock format. Enter 09:07 to bind an exact hour and minute.',
+				es: 'El campo nativo sigue el formato de reloj del dispositivo. Escribe 09:07 para enlazar la hora y los minutos exactos.'
 			},
 			demo: 'Basic'
 		},
@@ -25,8 +25,8 @@ export default {
 			id: 'limits',
 			title: { en: 'Interval and limits', es: 'Intervalo y límites' },
 			text: {
-				en: 'interval sets the minutes between options, counted from midnight; min and max trim the list. A bound value between steps stays in the list, selected.',
-				es: 'interval fija los minutos entre opciones, contados desde la medianoche; min y max recortan la lista. Un valor enlazado entre pasos sigue en la lista, seleccionado.'
+				en: 'With min set to 08:00 and step set to 900 seconds, 08:15 is valid and 08:07 is outside the step.',
+				es: 'Con min en 08:00 y step en 900 segundos, 08:15 es válido y 08:07 queda fuera del intervalo.'
 			},
 			demo: 'Limits'
 		}
@@ -42,31 +42,20 @@ export default {
 			}
 		},
 		{
-			name: 'interval',
-			type: 'number',
-			default: '30',
-			text: { en: 'Minutes between options.', es: 'Minutos entre opciones.' }
+			name: 'step',
+			type: "number | 'any'",
+			default: '60',
+			text: { en: 'Validation increment in seconds.', es: 'Incremento de validación en segundos.' }
 		},
 		{
 			name: 'min',
 			type: 'string',
-			text: { en: 'Earliest option, HH:MM.', es: 'Primera opción, HH:MM.' }
+			text: { en: 'Earliest valid time, HH:MM.', es: 'Hora mínima, HH:MM.' }
 		},
 		{
 			name: 'max',
 			type: 'string',
-			text: { en: 'Latest option, HH:MM.', es: 'Última opción, HH:MM.' }
-		},
-		{
-			name: 'hour12',
-			type: 'boolean',
-			default: 'locale',
-			text: { en: 'Use a 12-hour clock.', es: 'Usa un reloj de 12 horas.' }
-		},
-		{
-			name: 'placeholder',
-			type: 'string',
-			text: { en: 'Text while empty.', es: 'Texto mientras está vacío.' }
+			text: { en: 'Latest valid time, HH:MM.', es: 'Hora máxima, HH:MM.' }
 		},
 		{
 			name: 'onchange',
@@ -75,7 +64,7 @@ export default {
 		}
 	],
 	propsNote: {
-		en: 'Also accepts the Select field props: label, name, required, error, hint, clearable, searchable, size, width and disabled.',
-		es: 'También acepta las props de campo de Select: label, name, required, error, hint, clearable, searchable, size, width y disabled.'
+		en: 'Field props include label, name, required, error, hint, clearable, readonly, size and disabled.',
+		es: 'Admite label, name, required, error, hint, clearable, readonly, size y disabled.'
 	}
 } satisfies Doc<TimePickerProps>;

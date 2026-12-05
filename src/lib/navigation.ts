@@ -171,8 +171,8 @@ export const COMPONENT_GROUPS: readonly NavGroup[] = [
 				es: 'Una cuadrícula del mes siempre a la vista, para una fecha o un rango.'
 			}),
 			component('time-picker', 'TimePicker', Clock, {
-				en: 'A time of day from a list at a fixed interval.',
-				es: 'Una hora del día de una lista con un intervalo fijo.'
+				en: 'Enter an exact local time with the native time field.',
+				es: 'Introduce una hora local exacta con el campo nativo.'
 			}),
 			component('file-upload', 'FileUpload', Upload, {
 				en: 'Choose files with validation and a list of what was added.',
