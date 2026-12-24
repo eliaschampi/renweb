@@ -16,6 +16,7 @@ import Inbox from '@lucide/svelte/icons/inbox';
 import Info from '@lucide/svelte/icons/info';
 import Layers from '@lucide/svelte/icons/layers';
 import LayoutGrid from '@lucide/svelte/icons/layout-grid';
+import LayoutPanelLeft from '@lucide/svelte/icons/layout-panel-left';
 import List from '@lucide/svelte/icons/list';
 import ListChecks from '@lucide/svelte/icons/list-checks';
 import ListFilter from '@lucide/svelte/icons/list-filter';
@@ -55,6 +56,7 @@ import ChevronsUpDown from '@lucide/svelte/icons/chevrons-up-down';
 import OctagonAlert from '@lucide/svelte/icons/octagon-alert';
 import LoaderCircle from '@lucide/svelte/icons/loader-circle';
 import RectangleHorizontal from '@lucide/svelte/icons/rectangle-horizontal';
+import PencilRuler from '@lucide/svelte/icons/pencil-ruler';
 import Percent from '@lucide/svelte/icons/percent';
 import Circle from '@lucide/svelte/icons/circle';
 import Ellipsis from '@lucide/svelte/icons/ellipsis';
@@ -168,8 +170,8 @@ export const COMPONENT_GROUPS: readonly NavGroup[] = [
 				es: 'Una cuadrícula del mes siempre a la vista, para una fecha o un rango.'
 			}),
 			component('time-picker', 'TimePicker', Clock, {
-				en: 'Enter an exact local time with the native time field.',
-				es: 'Introduce una hora local exacta con el campo nativo.'
+				en: 'An exact local time, typed or picked on a clock that only offers valid times.',
+				es: 'Una hora local exacta, escrita o elegida en un reloj que solo ofrece horas válidas.'
 			}),
 			component('file-upload', 'FileUpload', Upload, {
 				en: 'Choose files with validation and a list of what was added.',
@@ -235,8 +237,8 @@ export const COMPONENT_GROUPS: readonly NavGroup[] = [
 				es: 'Iconos de Lucide con tamaño y color de los tokens de RenUI.'
 			}),
 			component('icon-tile', 'IconTile', BadgeCheck, {
-				en: 'An icon on a soft tile, in any color role and size.',
-				es: 'Un icono sobre un fondo suave, en cualquier rol de color y tamaño.'
+				en: 'An icon on a round light, in any color role and size.',
+				es: 'Un icono sobre una luz redonda, en cualquier rol de color y tamaño.'
 			}),
 			component('divider', 'Divider', Minus, {
 				en: 'A line between groups of content, with an optional label.',
@@ -270,8 +272,8 @@ export const COMPONENT_GROUPS: readonly NavGroup[] = [
 				es: 'Páginas de error como 404, en el idioma activo.'
 			}),
 			component('loading', 'Loading', LoaderCircle, {
-				en: 'A spinner for waits with an unknown layout.',
-				es: 'Un spinner para esperas de disposición desconocida.'
+				en: 'Two panes in motion for waits with an unknown layout.',
+				es: 'Dos láminas en movimiento para esperas de disposición desconocida.'
 			}),
 			component('skeleton', 'Skeleton', RectangleHorizontal, {
 				en: 'Placeholders that keep the layout while content loads.',
@@ -282,8 +284,8 @@ export const COMPONENT_GROUPS: readonly NavGroup[] = [
 				es: 'Una barra para trabajo con porcentaje conocido.'
 			}),
 			component('status-indicator', 'StatusIndicator', Circle, {
-				en: 'A small status dot with an explanation.',
-				es: 'Un pequeño punto de estado con explicación.'
+				en: 'A small point of light with an explanation.',
+				es: 'Un pequeño punto de luz con explicación.'
 			})
 		]
 	},
@@ -326,6 +328,14 @@ export const COMPONENT_GROUPS: readonly NavGroup[] = [
 			component('page-sidebar', 'PageSidebar', PanelRight, {
 				en: 'Filters beside content, and a panel on phones.',
 				es: 'Filtros junto al contenido, y un panel en móviles.'
+			}),
+			component('workspace', 'Workspace', LayoutPanelLeft, {
+				en: 'The frame of a tool that edits: panels to resize and hide around a canvas.',
+				es: 'El marco de una herramienta de edición: paneles que se ajustan y se ocultan alrededor de un lienzo.'
+			}),
+			component('toolbar', 'Toolbar', PencilRuler, {
+				en: 'The tools of a document in one bar, reached with the arrow keys.',
+				es: 'Las herramientas de un documento en una barra, que se recorren con las flechas.'
 			}),
 			component('tabs', 'Tabs', PanelsTopLeft, {
 				en: 'Switch between sections of one page with a full keyboard model.',

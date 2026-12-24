@@ -22,8 +22,8 @@ export default {
 			id: 'basic',
 			title: { en: 'Colors and sizes', es: 'Colores y tamaños' },
 			text: {
-				en: 'It places an icon on a soft tile in any of the six roles and four sizes, from sm to xl.',
-				es: 'Coloca un icono sobre un recuadro suave en cualquiera de los seis roles y cuatro tamaños, de sm a xl.'
+				en: 'It places an icon on a round light in any of the six roles and four sizes, from sm to xl.',
+				es: 'Coloca un icono sobre una luz redonda en cualquiera de los seis roles y cuatro tamaños, de sm a xl.'
 			},
 			demo: 'Basic'
 		}

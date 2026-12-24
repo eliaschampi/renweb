@@ -16,8 +16,8 @@ export default {
 			id: 'basic',
 			title: { en: 'Times of day', es: 'Horas del día' },
 			text: {
-				en: 'The native time field follows the device clock format. Enter 09:07 to bind an exact hour and minute.',
-				es: 'El campo nativo sigue el formato de reloj del dispositivo. Escribe 09:07 para enlazar la hora y los minutos exactos.'
+				en: 'Type the time or pick it on the clock; under a finger it opens the picker of the device. Enter 09:07 to bind an exact hour and minute.',
+				es: 'Escribe la hora o elígela en el reloj; con el dedo se abre el selector del dispositivo. Escribe 09:07 para enlazar la hora y los minutos exactos.'
 			},
 			demo: 'Basic'
 		},
@@ -25,8 +25,8 @@ export default {
 			id: 'limits',
 			title: { en: 'Interval and limits', es: 'Intervalo y límites' },
 			text: {
-				en: 'With min set to 08:00 and step set to 900 seconds, 08:15 is valid and 08:07 is outside the step.',
-				es: 'Con min en 08:00 y step en 900 segundos, 08:15 es válido y 08:07 queda fuera del intervalo.'
+				en: 'With min set to 08:00 and step set to 900 seconds, the clock offers 08:00, 08:15 and so on, and a typed 08:07 is outside the step.',
+				es: 'Con min en 08:00 y step en 900 segundos, el reloj ofrece 08:00, 08:15 y así sucesivamente, y un 08:07 escrito queda fuera del intervalo.'
 			},
 			demo: 'Limits'
 		}

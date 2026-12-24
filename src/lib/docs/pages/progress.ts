@@ -16,8 +16,8 @@ export default {
 			id: 'basic',
 			title: { en: 'Value, style and unknown time', es: 'Valor, estilo y tiempo desconocido' },
 			text: {
-				en: 'Pass value from 0 to 100. Use indeterminate when the total is unknown, animated for a glint on work in progress, and give it a name with label or aria-label.',
-				es: 'Pasa value de 0 a 100. Usa indeterminate cuando no se conozca el total, animated para un brillo en trabajo en curso, y nómbralo con label o aria-label.'
+				en: 'Pass value from 0 to 100. Use indeterminate when the total is unknown, animated for bands of light on work in progress, and give it a name with label or aria-label.',
+				es: 'Pasa value de 0 a 100. Usa indeterminate cuando no se conozca el total, animated para bandas de luz en trabajo en curso, y nómbralo con label o aria-label.'
 			},
 			demo: 'Basic'
 		}
@@ -57,8 +57,8 @@ export default {
 			type: 'boolean',
 			default: 'false',
 			text: {
-				en: 'A glint runs along the bar while work goes on.',
-				es: 'Un brillo recorre la barra mientras hay trabajo en curso.'
+				en: 'Bands of light run along the bar while work goes on.',
+				es: 'Bandas de luz recorren la barra mientras hay trabajo en curso.'
 			}
 		},
 		{

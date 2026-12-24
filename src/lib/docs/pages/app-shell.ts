@@ -76,8 +76,8 @@ export default {
 			id: 'groups',
 			title: { en: 'Links, groups and badges', es: 'Enlaces, grupos y contadores' },
 			text: {
-				en: 'An item is a link (label, href, icon and optional current and badge) or a group (label, icon, items). Groups open in place, or beside the rail when it is folded with bind:rail. Use onnavigate only when another client router needs its own link handler.',
-				es: 'Un elemento es un enlace (label, href, icon y, opcionalmente, current y badge) o un grupo (label, icon, items). Los grupos se abren en su sitio o junto al riel cuando se pliega con bind:rail. Usa onnavigate solo si otro router de cliente necesita su propio manejador de enlaces.'
+				en: 'An item is a link (label, href, icon and optional current and badge) or a group (label, icon, items). Groups open in place, or beside the rail when it is folded with bind:rail, and the arrow keys walk the pages. Use onnavigate only when another client router needs its own link handler.',
+				es: 'Un elemento es un enlace (label, href, icon y, opcionalmente, current y badge) o un grupo (label, icon, items). Los grupos se abren en su sitio o junto al riel cuando se pliega con bind:rail, y las flechas recorren las páginas. Usa onnavigate solo si otro router de cliente necesita su propio manejador de enlaces.'
 			},
 			demo: 'Groups',
 			preview: false

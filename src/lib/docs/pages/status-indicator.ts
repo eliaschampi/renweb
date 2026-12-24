@@ -16,8 +16,8 @@ export default {
 			id: 'basic',
 			title: { en: 'Dots with meaning', es: 'Puntos con significado' },
 			text: {
-				en: 'Color alone says nothing to everyone, so add a tooltip with the meaning.',
-				es: 'El color por sí solo no le dice nada a todos, así que añade un tooltip con el significado.'
+				en: 'Color alone says nothing to everyone, so add a tooltip with the meaning. A status that is off is a hollow ring.',
+				es: 'El color por sí solo no le dice nada a todos, así que añade un tooltip con el significado. Un estado apagado es un anillo hueco.'
 			},
 			demo: 'Basic'
 		}

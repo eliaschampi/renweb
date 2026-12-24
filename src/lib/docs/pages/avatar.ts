@@ -8,8 +8,8 @@ export default {
 		es: ['Mostrar a quién pertenece un registro', 'Menús de cuenta y listas de mensajes']
 	},
 	avoid: {
-		en: ['Pictures of things: use Image', 'An icon in a soft tile: use IconTile'],
-		es: ['Imágenes de cosas: usa Image', 'Un icono en un fondo suave: usa IconTile']
+		en: ['Pictures of things: use Image', 'An icon on a round light: use IconTile'],
+		es: ['Imágenes de cosas: usa Image', 'Un icono sobre una luz redonda: usa IconTile']
 	},
 	sections: [
 		{

@@ -58,8 +58,8 @@ export default {
 			id: 'basic',
 			title: { en: 'Title and description', es: 'Título y descripción' },
 			text: {
-				en: 'ListItem handles the layout and the truncation of long text.',
-				es: 'ListItem resuelve la disposición y el recorte de textos largos.'
+				en: 'ListItem handles the layout and the truncation of long text. The arrow keys, Home and End walk the rows that are links or buttons.',
+				es: 'ListItem resuelve la disposición y el recorte de textos largos. Las flechas, Inicio y Fin recorren las filas que son enlaces o botones.'
 			},
 			demo: 'Basic'
 		},

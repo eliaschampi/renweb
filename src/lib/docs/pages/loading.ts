@@ -39,7 +39,7 @@ export default {
 			name: 'text',
 			type: 'string',
 			default: "''",
-			text: { en: 'Text under the spinner.', es: 'Texto bajo el spinner.' }
+			text: { en: 'Text under it.', es: 'Texto debajo.' }
 		},
 		{
 			name: 'children',

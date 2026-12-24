@@ -30,7 +30,7 @@
 		en: {
 			subtitle: 'Lightweight, accessible Svelte 5 components, in English and Spanish.',
 			heroTitle: 'From idea to interface',
-			hero: 'RenUI brings crisp surfaces, quiet depth and consistent semantic color to your Svelte app. Forms, tables, navigation and dialogs share one lightweight design system, in English and Spanish.',
+			hero: 'RenUI brings glass surfaces, the light of your brand and consistent semantic color to your Svelte app. Forms, tables, navigation and dialogs share one lightweight design system, in English and Spanish.',
 			start: 'Get started',
 			npm: 'View on npm',
 			showCode: 'See the code of this example',
@@ -60,7 +60,7 @@
 		es: {
 			subtitle: 'Componentes Svelte 5 ligeros y accesibles, en inglés y español.',
 			heroTitle: 'De la idea a la interfaz',
-			hero: 'RenUI aporta superficies limpias, profundidad sutil y color semántico consistente a tu aplicación Svelte. Formularios, tablas, navegación y diálogos comparten un sistema de diseño ligero, en inglés y español.',
+			hero: 'RenUI aporta superficies de vidrio, la luz de tu marca y color semántico consistente a tu aplicación Svelte. Formularios, tablas, navegación y diálogos comparten un sistema de diseño ligero, en inglés y español.',
 			start: 'Empezar con RenUI',
 			npm: 'Ver en npm',
 			showCode: 'Ver el código de este ejemplo',

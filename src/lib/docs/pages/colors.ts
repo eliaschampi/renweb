@@ -55,8 +55,8 @@ export default {
 			id: 'neutrals',
 			title: { en: 'Text and surfaces', es: 'Texto y superficies' },
 			text: {
-				en: 'Neutral text and surfaces carry everything with no meaning of its own. Use these utilities before writing any CSS.',
-				es: 'El texto y las superficies neutras cubren todo lo que no tiene significado propio. Usa estas utilidades antes de escribir CSS.'
+				en: 'Neutral text and surfaces carry everything with no meaning of its own. Use these utilities before writing any CSS. Cards and tables are panes of glass over a still light of your brand, with no blur to pay for; for a plain page, declare --ren-ambient: none.',
+				es: 'El texto y las superficies neutras cubren todo lo que no tiene significado propio. Usa estas utilidades antes de escribir CSS. Las tarjetas y las tablas son láminas de vidrio sobre una luz quieta de tu marca, sin el coste de un desenfoque; para una página lisa, declara --ren-ambient: none.'
 			},
 			demo: 'Neutrals',
 			showCode: false

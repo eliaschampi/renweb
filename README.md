@@ -10,7 +10,7 @@ RenUI es una biblioteca open source de componentes **Svelte 5**, contratos TypeS
 pnpm add @renui/svelte @lucide/svelte
 ```
 
-Importa los estilos una sola vez en la raíz de tu aplicación. Los iconos se pasan como componentes de `@lucide/svelte`; las clases de `@renui/svelte/styles/patterns.css` se importan solo en las páginas que las usan.
+Importa los estilos una sola vez en la raíz de tu aplicación. Los iconos se pasan como componentes de `@lucide/svelte`.
 
 ```svelte
 <script lang="ts">

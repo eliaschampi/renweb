@@ -16,11 +16,11 @@ export default {
 	avoid: {
 		en: [
 			'Buttons and fields: pass icon to the component itself',
-			'An icon in a soft tile: use IconTile'
+			'An icon on a round light: use IconTile'
 		],
 		es: [
 			'Botones y campos: pasa icon al propio componente',
-			'Un icono en un fondo suave: usa IconTile'
+			'Un icono sobre una luz redonda: usa IconTile'
 		]
 	},
 	sections: [
