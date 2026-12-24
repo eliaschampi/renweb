@@ -12,8 +12,8 @@
 
 <Tabs bind:value={tab} tabs={TABS} aria-label="Customer sections">
 	{#if tab === 'profile'}
-		<p class="ren-margin--none">Contact details go here.</p>
+		<p>Contact details go here.</p>
 	{:else}
-		<p class="ren-margin--none">Recent orders go here.</p>
+		<p>Recent orders go here.</p>
 	{/if}
 </Tabs>

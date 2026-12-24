@@ -33,8 +33,8 @@ export default {
 			id: 'icons',
 			title: { en: 'Icons only', es: 'Solo iconos' },
 			text: {
-				en: 'With iconOnly, each option needs its own ariaLabel, because an icon alone has no name.',
-				es: 'Con iconOnly, cada opción necesita su propio ariaLabel, porque un icono solo no tiene nombre.'
+				en: 'Omit label in an option to show only its icon, and give it an ariaLabel, because an icon alone has no name.',
+				es: 'Omite label en una opción para mostrar solo su icono, y dale un ariaLabel, porque un icono solo no tiene nombre.'
 			},
 			demo: 'Icons'
 		},
@@ -76,12 +76,6 @@ export default {
 			text: { en: 'Fills the width.', es: 'Ocupa todo el ancho.' }
 		},
 		{
-			name: 'iconOnly',
-			type: 'boolean',
-			default: 'false',
-			text: { en: 'Shows only icons.', es: 'Muestra solo iconos.' }
-		},
-		{
 			name: 'orientation',
 			type: "'horizontal' | 'vertical'",
 			default: "'horizontal'",
@@ -106,6 +100,12 @@ export default {
 			name: 'onchange',
 			type: '(value: string | number) => void',
 			text: { en: 'Runs when it changes.', es: 'Se ejecuta al cambiar.' }
-		}
+		},
+		{
+			name: 'aria-label',
+			type: 'string',
+			text: { en: 'Accessible group name.', es: 'Nombre accesible del grupo.' }
+		},
+		{ name: 'class', type: 'string', text: { en: 'Extra class.', es: 'Clase adicional.' } }
 	]
 } satisfies Doc<SegmentedControlProps>;

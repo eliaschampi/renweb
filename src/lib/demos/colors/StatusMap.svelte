@@ -14,6 +14,6 @@
 
 <div class="ren-flex ren-flex--wrap ren-flex--gap-sm">
 	{#each orders as status (status)}
-		<Chip color={STATUS[status].color} size="sm">{STATUS[status].label}</Chip>
+		<Chip color={STATUS[status].color}>{STATUS[status].label}</Chip>
 	{/each}
 </div>

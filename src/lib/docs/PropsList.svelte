@@ -8,7 +8,7 @@
 	const DEFAULT = { en: 'default', es: 'por defecto' };
 </script>
 
-<Card spaced>
+<Card>
 	<div class="ren-stack ren-stack--md" role="list">
 		{#each props as prop (prop.name)}
 			<div class="ren-stack ren-stack--2xs" role="listitem">
@@ -16,7 +16,7 @@
 					<code class="ren-font--semibold ren-text--primary">{prop.name}</code>
 					<code class="ren-text--sm ren-text--muted ren-text-break">{prop.type}</code>
 					{#if prop.default}
-						<Chip color="secondary" size="sm">{DEFAULT[currentLang()]}: {prop.default}</Chip>
+						<Chip color="secondary">{DEFAULT[currentLang()]}: {prop.default}</Chip>
 					{/if}
 				</div>
 				<span class="ren-text--sm">{prop.text}</span>

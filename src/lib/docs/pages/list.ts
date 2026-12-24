@@ -1,5 +1,14 @@
-import type { ListItemProps, ListProps } from '@renui/svelte';
+import type { ListHeaderProps, ListItemProps, ListProps } from '@renui/svelte';
 import type { Doc, DocProp } from '../types';
+const HEADER_PROPS: DocProp<ListHeaderProps>[] = [
+	{ name: 'title', type: 'string', text: { en: 'Name of the group.', es: 'Nombre del grupo.' } },
+	{ name: 'icon', type: 'IconSource', text: { en: 'Leading icon.', es: 'Icono inicial.' } },
+	{
+		name: 'actions',
+		type: 'Snippet',
+		text: { en: 'Controls at the end of the row.', es: 'Controles al final de la fila.' }
+	}
+];
 const ITEM_PROPS: DocProp<ListItemProps>[] = [
 	{ name: 'title', type: 'ListText', text: { en: 'Main line.', es: 'Línea principal.' } },
 	{ name: 'description', type: 'ListText', text: { en: 'Second line.', es: 'Segunda línea.' } },
@@ -35,7 +44,7 @@ const ITEM_PROPS: DocProp<ListItemProps>[] = [
 ];
 
 export default {
-	importLine: `import { List, ListItem } from '@renui/svelte';`,
+	importLine: `import { List, ListHeader, ListItem } from '@renui/svelte';`,
 	use: {
 		en: ['Short rows with one or two values', 'Menus of options in a panel'],
 		es: ['Filas cortas con uno o dos valores', 'Menús de opciones en un panel']
@@ -53,6 +62,15 @@ export default {
 				es: 'ListItem resuelve la disposición y el recorte de textos largos.'
 			},
 			demo: 'Basic'
+		},
+		{
+			id: 'header',
+			title: { en: 'Sections and actions', es: 'Secciones y acciones' },
+			text: {
+				en: 'Start a list with a ListHeader to name a group and give it actions. A List can hold several groups.',
+				es: 'Empieza una lista con un ListHeader para nombrar un grupo y darle acciones. Una List puede contener varios grupos.'
+			},
+			demo: 'Header'
 		},
 		{
 			id: 'trailing',
@@ -98,5 +116,12 @@ export default {
 			text: { en: 'Disables all rows.', es: 'Deshabilita todas las filas.' }
 		}
 	],
-	moreProps: [{ title: 'ListItem', props: ITEM_PROPS }]
+	propsNote: {
+		en: 'List also accepts children for its items and class; ListHeader and ListItem also accept class.',
+		es: 'List también acepta children para sus elementos y class; ListHeader y ListItem también aceptan class.'
+	},
+	moreProps: [
+		{ title: 'ListItem', props: ITEM_PROPS },
+		{ title: 'ListHeader', props: HEADER_PROPS }
+	]
 } satisfies Doc<ListProps>;

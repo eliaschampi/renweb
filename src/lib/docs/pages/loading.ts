@@ -40,6 +40,18 @@ export default {
 			type: 'string',
 			default: "''",
 			text: { en: 'Text under the spinner.', es: 'Texto bajo el spinner.' }
+		},
+		{
+			name: 'children',
+			type: 'Snippet',
+			text: {
+				en: 'Rich status text, replacing text.',
+				es: 'Texto de estado enriquecido, en lugar de text.'
+			}
 		}
-	]
+	],
+	propsNote: {
+		en: 'Also accepts class.',
+		es: 'También acepta class.'
+	}
 } satisfies Doc<LoadingProps>;

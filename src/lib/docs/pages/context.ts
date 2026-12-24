@@ -62,8 +62,11 @@ export default {
 		},
 		{
 			name: 'onopen',
-			type: '(event, data, top, left) => void',
-			text: { en: 'Runs when it opens.', es: 'Se ejecuta al abrir.' }
+			type: '(event: MouseEvent, data?: unknown) => void',
+			text: {
+				en: 'Runs when it opens, with the event and the data passed to open.',
+				es: 'Se ejecuta al abrir, con el evento y los datos pasados a open.'
+			}
 		},
 		{
 			name: 'onclose',
@@ -72,12 +75,16 @@ export default {
 		},
 		{
 			name: 'children',
-			type: 'Snippet<[{ data }]>',
+			type: 'Snippet<[{ data: unknown }]>',
 			text: {
 				en: 'Items; receives the data passed to open.',
 				es: 'Items; recibe los datos pasados a open.'
 			}
 		}
 	],
+	propsNote: {
+		en: 'Also accepts aria-label and class.',
+		es: 'También acepta aria-label y class.'
+	},
 	moreProps: [{ title: 'ContextItem', props: ITEM_PROPS }]
 } satisfies Doc<ContextProps>;

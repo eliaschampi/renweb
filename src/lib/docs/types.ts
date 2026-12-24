@@ -24,7 +24,7 @@ export interface DocProp<Props> {
 
 export interface DocPropGroup {
 	title: string;
-	props: DocProp<Record<string, unknown>>[];
+	props: { name: string; type: string; default?: string; text: Text }[];
 }
 
 export interface Doc<Props = Record<string, unknown>> {

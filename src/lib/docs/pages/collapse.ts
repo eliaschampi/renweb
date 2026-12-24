@@ -16,8 +16,8 @@ export default {
 			id: 'basic',
 			title: { en: 'Show and hide', es: 'Mostrar y ocultar' },
 			text: {
-				en: 'The title is a real button, so it works with the keyboard. Use open to start expanded.',
-				es: 'El título es un botón real, así que funciona con el teclado. Usa open para empezar expandido.'
+				en: 'A native details element opens before hydration and works with the keyboard. Use open to start expanded; panels that share a name close each other.',
+				es: 'Un elemento details nativo se abre antes de la hidratación y funciona con el teclado. Usa open para empezar expandido; los paneles que comparten name se cierran entre sí.'
 			},
 			demo: 'Basic'
 		}
@@ -48,6 +48,14 @@ export default {
 			text: { en: 'Size.', es: 'Tamaño.' }
 		},
 		{
+			name: 'name',
+			type: 'string',
+			text: {
+				en: 'Panels that share a name open one at a time.',
+				es: 'Los paneles que comparten name se abren de uno en uno.'
+			}
+		},
+		{
 			name: 'disabled',
 			type: 'boolean',
 			default: 'false',
@@ -58,5 +66,9 @@ export default {
 			type: '(open: boolean) => void',
 			text: { en: 'Runs when it opens or closes.', es: 'Se ejecuta al abrir o cerrar.' }
 		}
-	]
+	],
+	propsNote: {
+		en: 'Also accepts class. Panel content stays in the DOM while closed.',
+		es: 'También acepta class. El contenido del panel permanece en el DOM mientras está cerrado.'
+	}
 } satisfies Doc<CollapseProps>;

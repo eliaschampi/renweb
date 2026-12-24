@@ -8,7 +8,11 @@
 
 <div class="ren-flex ren-flex--wrap ren-flex--gap-xs">
 	{#each CATEGORIES as name (name)}
-		<Chip color={name === category ? 'primary' : 'secondary'} onclick={() => (category = name)}>
+		<Chip
+			size="md"
+			color={name === category ? 'primary' : 'secondary'}
+			onclick={() => (category = name)}
+		>
 			{name}
 		</Chip>
 	{/each}

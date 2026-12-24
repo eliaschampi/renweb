@@ -52,5 +52,9 @@ export default {
 			default: "'horizontal'",
 			text: { en: 'Direction.', es: 'Dirección.' }
 		}
-	]
+	],
+	propsNote: {
+		en: 'Also accepts class.',
+		es: 'También acepta class.'
+	}
 } satisfies Doc<DividerProps>;

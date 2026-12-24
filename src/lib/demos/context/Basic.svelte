@@ -8,7 +8,7 @@
 
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <div oncontextmenu={(event) => menu?.open(event)}>
-	<Card title="Right-click this card" subtitle="Or use the menu key on a keyboard" spaced />
+	<Card title="Right-click this card" description="Or use the menu key on a keyboard" />
 </div>
 
 <Context bind:this={menu}>

@@ -3,7 +3,7 @@
 </script>
 
 <div class="ren-grid ren-grid--cards ren-grid--gap-md">
-	<Card title="Sales" spaced>Today</Card>
-	<Card title="Orders" spaced>This week</Card>
-	<Card title="Customers" spaced>This month</Card>
+	<Card title="Sales">Today</Card>
+	<Card title="Orders">This week</Card>
+	<Card title="Customers">This month</Card>
 </div>

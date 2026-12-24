@@ -42,6 +42,14 @@ export default {
 			}
 		},
 		{
+			name: 'defaultValue',
+			type: 'string',
+			text: {
+				en: 'Initial value when the form resets.',
+				es: 'Valor inicial al restablecer el formulario.'
+			}
+		},
+		{
 			name: 'step',
 			type: "number | 'any'",
 			default: '60',
@@ -64,7 +72,7 @@ export default {
 		}
 	],
 	propsNote: {
-		en: 'Field props include label, name, required, error, hint, clearable, readonly, size and disabled.',
-		es: 'Admite label, name, required, error, hint, clearable, readonly, size y disabled.'
+		en: 'Field props include label, name, required, error, hint, clearable (on by default), readonly, size and disabled.',
+		es: 'Admite label, name, required, error, hint, clearable (activo por defecto), readonly, size y disabled.'
 	}
 } satisfies Doc<TimePickerProps>;

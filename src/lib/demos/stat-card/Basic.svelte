@@ -6,5 +6,5 @@
 
 <div class="ren-grid ren-grid--cards ren-grid--gap-md">
 	<StatCard title="Customers" value={128} icon={Users} color="primary" />
-	<StatCard title="Sales" value="$4,210" subtitle="This month" icon={Coins} color="success" />
+	<StatCard title="Sales" value="$4,210" description="This month" icon={Coins} color="success" />
 </div>

@@ -82,5 +82,9 @@ export default {
 			type: '(value: number) => void',
 			text: { en: 'Runs when the value changes.', es: 'Se ejecuta al cambiar el valor.' }
 		}
-	]
+	],
+	propsNote: {
+		en: 'Native input attributes such as name, inputmode and events also reach the input; class styles the field root.',
+		es: 'Los atributos nativos del input, como name, inputmode y eventos, también llegan al campo; class estiliza la raíz del campo.'
+	}
 } satisfies Doc<NumberInputProps>;

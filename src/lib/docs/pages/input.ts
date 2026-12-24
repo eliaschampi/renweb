@@ -159,7 +159,7 @@ export default {
 		}
 	],
 	propsNote: {
-		en: 'Native input attributes such as name, autocomplete, min, max and maxlength also reach the input.',
-		es: 'Los atributos nativos del input, como name, autocomplete, min, max y maxlength, también llegan al campo.'
+		en: 'Native input attributes such as name, autocomplete, min, max and maxlength also reach the input; class styles the field root.',
+		es: 'Los atributos nativos del input, como name, autocomplete, min, max y maxlength, también llegan al campo; class estiliza la raíz del campo.'
 	}
 } satisfies Doc<InputProps>;

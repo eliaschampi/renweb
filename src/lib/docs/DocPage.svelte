@@ -3,7 +3,7 @@
 	import ArrowRight from '@lucide/svelte/icons/arrow-right';
 	import Check from '@lucide/svelte/icons/check';
 	import X from '@lucide/svelte/icons/x';
-	import { Button, Card, Icon, PageHeader, Title } from '@renui/svelte';
+	import { Button, Card, Icon, Heading } from '@renui/svelte';
 	import CodeBlock from '$lib/CodeBlock.svelte';
 	import { currentLang, link, sitePath } from '$lib/i18n';
 	import { NAV_ITEMS, navItemFor } from '$lib/navigation';
@@ -45,11 +45,11 @@
 
 <div class="doc">
 	<article class="ren-stack ren-stack--xl ren-min-width--0">
-		<PageHeader
+		<Heading
+			level={1}
 			title={item.label[lang]}
-			subtitle={item.description[lang]}
+			description={item.description[lang]}
 			icon={item.icon}
-			size="xl"
 		/>
 
 		{#if doc.importLine}
@@ -58,7 +58,7 @@
 
 		{#if doc.use && doc.avoid}
 			<div class="ren-grid ren-grid--columns-2 ren-grid--gap-md">
-				<Card title={t.use} spaced>
+				<Card title={t.use}>
 					<div class="ren-stack ren-stack--xs" role="list">
 						{#each doc.use as entry (entry)}
 							<div class="ren-flex ren-flex--gap-xs" role="listitem">
@@ -68,7 +68,7 @@
 						{/each}
 					</div>
 				</Card>
-				<Card title={t.avoid} spaced>
+				<Card title={t.avoid}>
 					<div class="ren-stack ren-stack--xs" role="list">
 						{#each doc.avoid as entry (entry)}
 							<div class="ren-flex ren-flex--gap-xs" role="listitem">
@@ -85,11 +85,11 @@
 			{@const Demo = demos[index]}
 			<section id={section.id} class="ren-stack ren-stack--md ren-min-width--0">
 				<div class="ren-stack ren-stack--xs">
-					<Title title={section.title} level={2} size="md" />
-					<p class="ren-text--muted ren-margin--none">{section.text}</p>
+					<Heading title={section.title} level={2} size="md" />
+					<p class="ren-text--muted">{section.text}</p>
 				</div>
 				{#if Demo}
-					<Card><Demo /></Card>
+					<Card spaced={false}><Demo /></Card>
 				{/if}
 				{#if section.code}
 					<CodeBlock code={section.code} label={`${section.demo}.svelte`} />
@@ -103,14 +103,14 @@
 		{#if doc.props}
 			<section id="props" class="ren-stack ren-stack--md ren-min-width--0">
 				<div class="ren-stack ren-stack--xs">
-					<Title title={t.props} level={2} size="md" />
+					<Heading title={t.props} level={2} size="md" />
 					{#if doc.propsNote}
-						<p class="ren-text--muted ren-margin--none">{doc.propsNote}</p>
+						<p class="ren-text--muted">{doc.propsNote}</p>
 					{/if}
 				</div>
 				<PropsList props={doc.props} />
 				{#each doc.moreProps ?? [] as group (group.title)}
-					<Title title={group.title} level={3} size="sm" />
+					<Heading title={group.title} level={3} size="sm" />
 					<PropsList props={group.props} />
 				{/each}
 			</section>
@@ -133,11 +133,17 @@
 </div>
 
 <style>
+	/* Inside a preview card a top-layer drawer would inherit the inset well tone
+	   and turn translucent; keep the drawer an opaque surface like on a page. */
+	.doc :global(.ren-page-sidebar__side:popover-open) {
+		--ren-surface-bg: var(--ren-color-surface);
+	}
+
 	/* RenUI no ofrece una columna de índice: dos columnas solo cuando hay ancho para ambas. */
 	@media (min-width: 75rem) {
 		.doc {
 			display: grid;
-			grid-template-columns: minmax(0, 1fr) var(--ren-layout-sidebar-min-width);
+			grid-template-columns: minmax(0, 1fr) 11rem;
 			gap: var(--ren-space-xl);
 		}
 	}

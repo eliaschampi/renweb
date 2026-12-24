@@ -59,8 +59,8 @@ export default {
 			id: 'access',
 			title: { en: 'No access', es: 'Sin acceso' },
 			text: {
-				en: 'Explain why the content is missing and who can help. IconColor uses the same roles as the color prop.',
-				es: 'Explica por qué falta el contenido y quién puede ayudar. IconColor usa los mismos roles que la prop color.'
+				en: 'Explain why the content is missing and who can help. color uses the same six roles as the rest of RenUI.',
+				es: 'Explica por qué falta el contenido y quién puede ayudar. color usa los mismos seis roles que el resto de RenUI.'
 			},
 			demo: 'NoAccess'
 		}
@@ -84,10 +84,12 @@ export default {
 			text: { en: 'Icon above the text.', es: 'Icono sobre el texto.' }
 		},
 		{
-			name: 'iconColor',
-			type: "'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info' | 'muted'",
-			default: "'muted'",
-			text: { en: 'Color of the icon.', es: 'Color del icono.' }
+			name: 'color',
+			type: "'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info'",
+			text: {
+				en: 'Tone of the icon; muted when omitted.',
+				es: 'Tono del icono; apagado cuando se omite.'
+			}
 		},
 		{
 			name: 'image',
@@ -109,6 +111,7 @@ export default {
 				en: 'Custom visual, replacing image and icon.',
 				es: 'Visual propio, en lugar de image e icon.'
 			}
-		}
+		},
+		{ name: 'class', type: 'string', text: { en: 'Extra class.', es: 'Clase adicional.' } }
 	]
 } satisfies Doc<EmptyStateProps>;

@@ -2,8 +2,8 @@
 	import { Button, Card } from '@renui/svelte';
 </script>
 
-<Card title="Team plan" subtitle="Up to ten people" spaced>
-	<p class="ren-margin--none">Shared workspaces and priority support.</p>
+<Card title="Team plan" description="Up to ten people">
+	<p>Shared workspaces and priority support.</p>
 
 	{#snippet footer()}
 		<div class="ren-flex ren-justify--end ren-flex--gap-sm">

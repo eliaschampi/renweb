@@ -10,7 +10,7 @@
 
 <div class="ren-flex ren-flex--wrap ren-flex--gap-xs">
 	{#each filters as filter (filter)}
-		<Chip size="sm" closable closeLabel={`Remove filter: ${filter}`} onclose={() => remove(filter)}>
+		<Chip closable closeLabel={`Remove filter: ${filter}`} onclose={() => remove(filter)}>
 			{filter}
 		</Chip>
 	{/each}

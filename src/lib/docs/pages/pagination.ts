@@ -80,5 +80,9 @@ export default {
 			type: '(page: number) => void',
 			text: { en: 'Runs when the page changes.', es: 'Se ejecuta al cambiar de página.' }
 		}
-	]
+	],
+	propsNote: {
+		en: 'Also accepts aria-label and class.',
+		es: 'También acepta aria-label y class.'
+	}
 } satisfies Doc<PaginationProps>;

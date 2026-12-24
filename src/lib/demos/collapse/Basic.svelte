@@ -4,9 +4,9 @@
 
 <div class="ren-stack ren-stack--xs">
 	<Collapse title="What is included?" open>
-		<p class="ren-margin--none">Everything in the plan.</p>
+		<p>Everything in the plan.</p>
 	</Collapse>
 	<Collapse title="Can I cancel at any time?" color="secondary">
-		<p class="ren-margin--none">Yes, from your account.</p>
+		<p>Yes, from your account.</p>
 	</Collapse>
 </div>

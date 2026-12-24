@@ -16,8 +16,8 @@ export default {
 			id: 'basic',
 			title: { en: 'Value, style and unknown time', es: 'Valor, estilo y tiempo desconocido' },
 			text: {
-				en: 'Pass value from 0 to 100. Use indeterminate when the total is unknown, and give it a name with label or aria-label.',
-				es: 'Pasa value de 0 a 100. Usa indeterminate cuando no se conozca el total, y nómbralo con label o aria-label.'
+				en: 'Pass value from 0 to 100. Use indeterminate when the total is unknown, animated for a glint on work in progress, and give it a name with label or aria-label.',
+				es: 'Pasa value de 0 a 100. Usa indeterminate cuando no se conozca el total, animated para un brillo en trabajo en curso, y nómbralo con label o aria-label.'
 			},
 			demo: 'Basic'
 		}
@@ -41,24 +41,25 @@ export default {
 			default: "'md'",
 			text: { en: 'Size.', es: 'Tamaño.' }
 		},
-		{ name: 'label', type: 'string', text: { en: 'Visible name.', es: 'Nombre visible.' } },
+		{
+			name: 'label',
+			type: 'string',
+			text: { en: 'Visible name and accessible label.', es: 'Nombre visible y etiqueta accesible.' }
+		},
 		{
 			name: 'showLabel',
 			type: 'boolean',
 			default: 'false',
-			text: { en: 'Shows the label.', es: 'Muestra la etiqueta.' }
-		},
-		{
-			name: 'striped',
-			type: 'boolean',
-			default: 'false',
-			text: { en: 'Adds stripes.', es: 'Añade rayas.' }
+			text: { en: 'Shows the label text.', es: 'Muestra el texto de la etiqueta.' }
 		},
 		{
 			name: 'animated',
 			type: 'boolean',
 			default: 'false',
-			text: { en: 'Animates the stripes.', es: 'Anima las rayas.' }
+			text: {
+				en: 'A glint runs along the bar while work goes on.',
+				es: 'Un brillo recorre la barra mientras hay trabajo en curso.'
+			}
 		},
 		{
 			name: 'indeterminate',
@@ -70,6 +71,17 @@ export default {
 			name: 'oncomplete',
 			type: '() => void',
 			text: { en: 'Runs when it finishes.', es: 'Se ejecuta al terminar.' }
-		}
+		},
+		{
+			name: 'labelSnippet',
+			type: 'Snippet<[{ value: number; max: number }]>',
+			text: { en: 'Custom label content.', es: 'Contenido propio de la etiqueta.' }
+		},
+		{
+			name: 'aria-label',
+			type: 'string',
+			text: { en: 'Accessible name for the bar.', es: 'Nombre accesible de la barra.' }
+		},
+		{ name: 'class', type: 'string', text: { en: 'Extra class.', es: 'Clase adicional.' } }
 	]
 } satisfies Doc<ProgressProps>;

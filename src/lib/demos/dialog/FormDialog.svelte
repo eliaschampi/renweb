@@ -18,13 +18,7 @@
 
 <Button variant="filled" icon={Plus} onclick={() => (open = true)}>New customer</Button>
 
-<Dialog
-	bind:open
-	title="New customer"
-	persistent={saving}
-	hideClose={saving}
-	closeOnEscape={!saving}
->
+<Dialog bind:open title="New customer" busy={saving}>
 	<form bind:this={form} class="ren-stack ren-stack--md" onsubmit={save}>
 		<Input label="Full name" placeholder="Ana Torres" required />
 		<Input label="Email" type="email" placeholder="you@example.com" />

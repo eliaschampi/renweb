@@ -41,8 +41,8 @@ export default {
 			id: 'sizes',
 			title: { en: 'Sizes and icons', es: 'Tamaños e iconos' },
 			text: {
-				en: 'Use sm inside tables and lists, the most common choice in real apps, and medium elsewhere. An icon helps people scan a long column.',
-				es: 'Usa sm en tablas y listas, la opción más común en aplicaciones reales, y medium en lo demás. Un icono ayuda a recorrer una columna larga.'
+				en: 'Small is the default and fits tables and lists, the most common place for a chip. Use medium elsewhere. An icon helps people scan a long column.',
+				es: 'Pequeño es el valor por defecto y encaja en tablas y listas, el lugar más común para un chip. Usa mediano en lo demás. Un icono ayuda a recorrer una columna larga.'
 			},
 			demo: 'Sizes'
 		},
@@ -72,7 +72,7 @@ export default {
 			default: "'primary'",
 			text: { en: 'Semantic color.', es: 'Color semántico.' }
 		},
-		{ name: 'size', type: "'sm' | 'md'", default: "'md'", text: { en: 'Size.', es: 'Tamaño.' } },
+		{ name: 'size', type: "'sm' | 'md'", default: "'sm'", text: { en: 'Size.', es: 'Tamaño.' } },
 		{ name: 'icon', type: 'IconSource', text: { en: 'Leading icon.', es: 'Icono inicial.' } },
 		{
 			name: 'closable',

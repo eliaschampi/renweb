@@ -5,7 +5,7 @@
 
 <EmptyState
 	icon={Lock}
-	iconColor="warning"
+	color="warning"
 	title="No access"
 	description="Ask an administrator for permission to view these files."
 />

@@ -50,12 +50,12 @@ export default {
 		en: [
 			'Choosing a form value: use Select',
 			'A right-click menu: use Context',
-			'Navigating a whole site: use Sidebar'
+			'Navigating a whole site: use AppShell'
 		],
 		es: [
 			'Elegir un valor de formulario: usa Select',
 			'Un menú de clic derecho: usa Context',
-			'Navegar por todo un sitio: usa Sidebar'
+			'Navegar por todo un sitio: usa AppShell'
 		]
 	},
 	sections: [
@@ -141,7 +141,26 @@ export default {
 			name: 'content',
 			type: 'Snippet',
 			text: { en: 'Menu items, with triggerContent.', es: 'Items del menú, con triggerContent.' }
+		},
+		{
+			name: 'aria-label',
+			type: 'string',
+			text: { en: 'Name of the built-in trigger.', es: 'Nombre del disparador integrado.' }
+		},
+		{
+			name: 'onopen',
+			type: '() => void',
+			text: { en: 'The menu opened.', es: 'Se abrió el menú.' }
+		},
+		{
+			name: 'onclose',
+			type: '() => void',
+			text: { en: 'The menu closed.', es: 'Se cerró el menú.' }
 		}
 	],
+	propsNote: {
+		en: 'Also accepts class; with a trigger snippet, items in children open the menu.',
+		es: 'También acepta class; con un snippet trigger, los items en children abren el menú.'
+	},
 	moreProps: [{ title: 'DropdownItem', props: ITEM_PROPS }]
 } satisfies Doc<DropdownProps>;

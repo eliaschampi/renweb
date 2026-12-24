@@ -18,12 +18,12 @@ export default {
 	avoid: {
 		en: [
 			'Short lists with one or two values: use List',
-			'The details of one record: use InfoItem',
+			'The details of one record: use Facts',
 			'Layout: tables are for data only'
 		],
 		es: [
 			'Listas cortas con uno o dos valores: usa List',
-			'Los detalles de un registro: usa InfoItem',
+			'Los detalles de un registro: usa Facts',
 			'Maquetación: las tablas son solo para datos'
 		]
 	},
@@ -114,6 +114,7 @@ export default {
 		{
 			name: 'itemsPerPage',
 			type: 'number',
+			default: '10',
 			text: { en: 'Rows per page.', es: 'Filas por página.' }
 		},
 		{
@@ -121,6 +122,17 @@ export default {
 			type: "'client' | 'server'",
 			default: "'client'",
 			text: { en: 'Who slices the data.', es: 'Quién divide los datos.' }
+		},
+		{
+			name: 'currentPage',
+			type: 'number',
+			default: '1',
+			text: { en: 'Page in server mode.', es: 'Página en modo server.' }
+		},
+		{
+			name: 'totalItems',
+			type: 'number',
+			text: { en: 'Total rows in server mode.', es: 'Filas totales en modo server.' }
 		},
 		{
 			name: 'selectable',
@@ -146,9 +158,81 @@ export default {
 			text: { en: 'Text with no rows.', es: 'Texto sin filas.' }
 		},
 		{
+			name: 'noResultsText',
+			type: 'string',
+			default: 'locale',
+			text: {
+				en: 'Text when search filters everything out.',
+				es: 'Texto cuando la búsqueda descarta todo.'
+			}
+		},
+		{
+			name: 'searchPlaceholder',
+			type: 'string',
+			default: 'locale',
+			text: { en: 'Placeholder of the search field.', es: 'Marcador del campo de búsqueda.' }
+		},
+		{
+			name: 'layout',
+			type: "'auto' | 'fixed'",
+			default: "'auto'",
+			text: {
+				en: 'Column sizing; fixed honors .ren-table-column--* widths.',
+				es: 'Dimensionado de columnas; fixed respeta los anchos .ren-table-column--*.'
+			}
+		},
+		{
+			name: 'header',
+			type: 'Snippet',
+			text: { en: 'Toolbar content above the table.', es: 'Contenido de barra sobre la tabla.' }
+		},
+		{
+			name: 'tfoot',
+			type: 'Snippet',
+			text: {
+				en: 'Cells of a last row that sums up the rows above; hidden while there are no rows.',
+				es: 'Celdas de una última fila que resume las anteriores; oculta si no hay filas.'
+			}
+		},
+		{
 			name: 'onrowclick',
 			type: '(row: TRow, index: number) => void',
 			text: { en: 'Runs when a row is pressed.', es: 'Se ejecuta al pulsar una fila.' }
+		},
+		{
+			name: 'onrowdblclick',
+			type: '(row: TRow, index: number) => void',
+			text: {
+				en: 'Also runs on Enter or Space when onrowclick is absent.',
+				es: 'También se ejecuta con Enter o Espacio si no hay onrowclick.'
+			}
+		},
+		{
+			name: 'onrowcontextmenu',
+			type: '(event: MouseEvent, row: TRow, index: number) => void',
+			text: { en: 'Context action for a whole row.', es: 'Acción contextual para toda una fila.' }
+		},
+		{
+			name: 'onrowselect',
+			type: '(row: TRow, selected: boolean) => void',
+			text: {
+				en: 'Runs when a row is checked or unchecked.',
+				es: 'Se ejecuta al marcar o desmarcar una fila.'
+			}
+		},
+		{
+			name: 'onsearch',
+			type: '(query: string) => void',
+			text: { en: 'Search query in server mode.', es: 'Consulta de búsqueda en modo server.' }
+		},
+		{
+			name: 'onpagechange',
+			type: '(page: number) => void',
+			text: { en: 'Requested page in server mode.', es: 'Página pedida en modo server.' }
 		}
-	]
+	],
+	propsNote: {
+		en: 'Also accepts aria-label, header, children and class.',
+		es: 'También acepta aria-label, header, children y class.'
+	}
 } satisfies Doc<TableProps>;

@@ -16,8 +16,8 @@ export default {
 			id: 'everywhere',
 			title: { en: 'One prop everywhere', es: 'La misma prop en todas partes' },
 			text: {
-				en: 'Every component that takes a color uses the same color prop with the same six values. Learn it once and it works on Button, Chip, Alert, IconBadge and the rest.',
-				es: 'Todos los componentes con color usan la misma prop color con los mismos seis valores. Apréndela una vez y funciona en Button, Chip, Alert, IconBadge y los demás.'
+				en: 'Every component that takes a color uses the same color prop with the same six values. Learn it once and it works on Button, Chip, Alert, IconTile and the rest.',
+				es: 'Todos los componentes con color usan la misma prop color con los mismos seis valores. Apréndela una vez y funciona en Button, Chip, Alert, IconTile y los demás.'
 			},
 			demo: 'Everywhere'
 		},

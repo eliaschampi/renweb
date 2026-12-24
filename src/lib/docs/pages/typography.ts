@@ -5,23 +5,23 @@ export default {
 		en: [
 			'Utility classes for size, weight and tone, before writing any CSS',
 			'The system font, which adds no weight and always renders at once',
-			'Title and PageHeader for headings, so the page keeps its structure'
+			'Heading for page and section titles, so the page keeps its structure'
 		],
 		es: [
 			'Clases de utilidad para tamaño, peso y tono, antes de escribir CSS',
 			'La fuente del sistema, que no añade peso y siempre aparece al instante',
-			'Title y PageHeader para encabezados, así la página conserva su estructura'
+			'Heading para títulos de página y sección, así la página conserva su estructura'
 		]
 	},
 	avoid: {
 		en: [
 			'Sizes in pixels: every size has a class or a token',
-			'Heading tags chosen by their look: use the size of Title instead',
+			'Heading tags chosen by their look: choose level for structure and size for appearance',
 			'Font services that add a third-party connection to every page'
 		],
 		es: [
 			'Tamaños en píxeles: cada tamaño tiene su clase o token',
-			'Etiquetas de encabezado elegidas por su aspecto: usa el tamaño de Title',
+			'Etiquetas de encabezado elegidas por su aspecto: elige level para la estructura y size para el aspecto',
 			'Servicios de fuentes que añaden una conexión a terceros en cada página'
 		]
 	},

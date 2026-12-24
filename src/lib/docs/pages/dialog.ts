@@ -41,17 +41,17 @@ export default {
 			id: 'form',
 			title: { en: 'Recipe: a form that saves', es: 'Receta: un formulario que guarda' },
 			text: {
-				en: 'The footer sits outside the form, so its button calls requestSubmit, which still runs validation, and Enter keeps working in the fields. While saving, block every way out with persistent, hideClose and closeOnEscape, so the work cannot be interrupted, and close the dialog on success.',
-				es: 'El pie queda fuera del formulario, así que su botón llama a requestSubmit, que conserva la validación, y Enter sigue funcionando en los campos. Mientras guarda, bloquea todas las salidas con persistent, hideClose y closeOnEscape, para que no se interrumpa el trabajo, y cierra el diálogo al terminar.'
+				en: 'The footer sits outside the form, so its button calls requestSubmit, which still runs validation, and Enter keeps working in the fields. While saving, busy blocks every way out: the close button disappears and Escape and the backdrop no longer close it, so the work cannot be interrupted. Close the dialog on success.',
+				es: 'El pie queda fuera del formulario, así que su botón llama a requestSubmit, que conserva la validación, y Enter sigue funcionando en los campos. Mientras guarda, busy bloquea todas las salidas: el botón de cerrar desaparece y Escape y el fondo ya no lo cierran, así el trabajo no se interrumpe. Cierra el diálogo al terminar.'
 			},
 			demo: 'FormDialog'
 		},
 		{
-			id: 'scrollable',
+			id: 'long',
 			title: { en: 'Long content', es: 'Contenido largo' },
 			text: {
-				en: 'Scrollable keeps the title and footer in view while the body scrolls.',
-				es: 'Scrollable mantiene visibles el título y el pie mientras se desplaza el cuerpo.'
+				en: 'The body scrolls on its own, keeping the title and footer in view while the content moves.',
+				es: 'El cuerpo se desplaza por su cuenta y mantiene visibles el título y el pie mientras se mueve el contenido.'
 			},
 			demo: 'Scrollable'
 		}
@@ -78,31 +78,25 @@ export default {
 			name: 'persistent',
 			type: 'boolean',
 			default: 'false',
-			text: { en: 'Ignores backdrop clicks.', es: 'Ignora los clics en el fondo.' }
+			text: {
+				en: 'Holds a draft: Escape and a press outside do not close it.',
+				es: 'Conserva un borrador: Escape y pulsar fuera no lo cierran.'
+			}
 		},
 		{
-			name: 'scrollable',
+			name: 'busy',
 			type: 'boolean',
 			default: 'false',
-			text: { en: 'Scrolls the body, not the page.', es: 'Desplaza el cuerpo, no la página.' }
+			text: {
+				en: 'Work is under way: nothing closes it until that is done.',
+				es: 'Hay trabajo en curso: nada lo cierra hasta que termine.'
+			}
 		},
 		{
 			name: 'fullScreen',
 			type: 'boolean',
 			default: 'false',
 			text: { en: 'Fills the screen.', es: 'Ocupa toda la pantalla.' }
-		},
-		{
-			name: 'hideClose',
-			type: 'boolean',
-			default: 'false',
-			text: { en: 'Hides the close button.', es: 'Oculta el botón de cerrar.' }
-		},
-		{
-			name: 'closeOnEscape',
-			type: 'boolean',
-			default: 'true',
-			text: { en: 'Closes with Escape.', es: 'Cierra con Escape.' }
 		},
 		{ name: 'footer', type: 'Snippet', text: { en: 'Actions row.', es: 'Fila de acciones.' } },
 		{
@@ -111,14 +105,30 @@ export default {
 			text: { en: 'Custom header, replacing title.', es: 'Cabecera propia, en lugar de title.' }
 		},
 		{
+			name: 'children',
+			type: 'Snippet',
+			text: { en: 'Dialog body.', es: 'Cuerpo del diálogo.' }
+		},
+		{
 			name: 'onclose',
 			type: '() => void',
 			text: { en: 'The person dismissed it.', es: 'La persona lo descartó.' }
 		},
 		{
+			name: 'onopen',
+			type: '() => void',
+			text: { en: 'Opening started.', es: 'Comenzó la apertura.' }
+		},
+		{
+			name: 'onafteropen',
+			type: '() => void',
+			text: { en: 'Enter animation finished.', es: 'Terminó la animación de entrada.' }
+		},
+		{
 			name: 'onafterclose',
 			type: '() => void',
 			text: { en: 'The exit animation finished.', es: 'Terminó la animación de salida.' }
-		}
+		},
+		{ name: 'class', type: 'string', text: { en: 'Extra class.', es: 'Clase adicional.' } }
 	]
 } satisfies Doc<DialogProps>;

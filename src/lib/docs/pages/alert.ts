@@ -71,7 +71,7 @@ export default {
 	props: [
 		{
 			name: 'color',
-			type: "'info' | 'success' | 'warning' | 'danger'  (+ primary, secondary)",
+			type: "'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info'",
 			default: "'info'",
 			text: { en: 'Meaning of the message.', es: 'Significado del mensaje.' }
 		},
@@ -109,5 +109,9 @@ export default {
 			type: '() => void',
 			text: { en: 'Runs once the alert has left.', es: 'Se ejecuta cuando la alerta ya se fue.' }
 		}
-	]
+	],
+	propsNote: {
+		en: 'Also accepts class; the message is passed as children.',
+		es: 'También acepta class; el mensaje se pasa como children.'
+	}
 } satisfies Doc<AlertProps>;

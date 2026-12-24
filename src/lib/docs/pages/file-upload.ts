@@ -62,6 +62,26 @@ export default {
 			name: 'onremove',
 			type: '(fileId: string) => void',
 			text: { en: 'Runs when a file is removed.', es: 'Se ejecuta al quitar un archivo.' }
+		},
+		{
+			name: 'oninvalid',
+			type: '(message: string, file: File) => void',
+			text: {
+				en: 'Runs when validation rejects a file.',
+				es: 'Se ejecuta cuando la validación rechaza un archivo.'
+			}
+		},
+		{
+			name: 'maxSizeErrorMessage',
+			type: '(file: File, maxSize: number) => string',
+			text: {
+				en: 'Builds the message for a file over maxSize.',
+				es: 'Crea el mensaje para un archivo que supera maxSize.'
+			}
 		}
-	]
+	],
+	propsNote: {
+		en: 'Also accepts placeholderText, hintText, addMoreText and class; texts default to the active locale.',
+		es: 'También acepta placeholderText, hintText, addMoreText y class; los textos usan el idioma activo por defecto.'
+	}
 } satisfies Doc<FileUploadProps>;

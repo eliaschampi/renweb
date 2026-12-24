@@ -44,7 +44,7 @@
 	}
 </script>
 
-<figure class="code-block ren-stack ren-stack--xs ren-min-width--0 ren-margin--none">
+<figure class="code-block ren-stack ren-stack--xs ren-min-width--0">
 	<figcaption
 		class="ren-flex ren-justify--between ren-align-items--center ren-flex--gap-sm ren-min-width--0"
 	>
@@ -54,11 +54,9 @@
 		</Button>
 	</figcaption>
 	<!-- svelte-ignore a11y_no_noninteractive_tabindex (La región desplazable necesita foco para desplazarse con teclado.) -->
-	<pre
-		class="ren-scroll-well ren-margin--none ren-text--sm"
-		role="region"
-		tabindex="0"
-		aria-label={label}><code>{@html highlight(code)}</code></pre>
+	<pre class="ren-text--sm" role="region" tabindex="0" aria-label={label}><code
+			>{@html highlight(code)}</code
+		></pre>
 </figure>
 
 <style>
@@ -66,6 +64,11 @@
 	pre {
 		/* Sin tope: el código se lee entero, sin un segundo scroll dentro de la página. */
 		max-height: none;
+		margin: 0;
+		padding: var(--ren-space-md);
+		background: var(--ren-color-surface-inset);
+		border: var(--ren-border-width-thin) solid var(--ren-color-edge);
+		border-radius: var(--ren-radius-panel);
 		overflow-x: auto;
 		tab-size: 2;
 		font-family: var(--ren-font-family-mono);

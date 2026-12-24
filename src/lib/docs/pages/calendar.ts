@@ -113,10 +113,10 @@ export default {
 		{
 			name: 'aria-label',
 			type: 'string',
-			default: 'month and year',
+			default: 'the month/year shown',
 			text: {
-				en: 'Accessible name of the day grid.',
-				es: 'Nombre accesible de la cuadrícula de días.'
+				en: 'Accessible name of the day or month grid.',
+				es: 'Nombre accesible de la cuadrícula de días o meses.'
 			}
 		},
 		{

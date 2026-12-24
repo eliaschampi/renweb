@@ -12,5 +12,5 @@
 </script>
 
 <Tabs bind:value={tab} tabs={TABS} orientation="vertical" color="secondary" aria-label="Settings">
-	<p class="ren-margin--none">The selected panel goes here.</p>
+	<p>The selected panel goes here.</p>
 </Tabs>

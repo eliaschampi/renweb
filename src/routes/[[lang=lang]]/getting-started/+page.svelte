@@ -2,7 +2,7 @@
 	import BookOpen from '@lucide/svelte/icons/book-open';
 	import Boxes from '@lucide/svelte/icons/boxes';
 	import ClipboardPenLine from '@lucide/svelte/icons/clipboard-pen-line';
-	import { Alert, Card, Collapse, PageHeader, QuickAccessCard, Title } from '@renui/svelte';
+	import { Alert, Card, Collapse, Heading } from '@renui/svelte';
 	import CodeBlock from '$lib/CodeBlock.svelte';
 	import InstallCommand from '$lib/InstallCommand.svelte';
 	import { currentLang, link } from '$lib/i18n';
@@ -11,8 +11,6 @@
 
 	const { data }: PageProps = $props();
 	const QuickStart = $derived(data.QuickStart);
-
-	const PATTERNS_IMPORT = `import '@renui/svelte/styles/patterns.css';`;
 
 	const COPY = {
 		en: {
@@ -27,8 +25,7 @@
 			stylesIntro:
 				'In SvelteKit, do it in the root layout. @renui/svelte/styles includes tokens, base styles, layouts and utilities. Built-in copy is English by default; to use Spanish, call setRenLocale with renEs as shown here.',
 			stylesNote:
-				'Styles use cascade layers, so your own unlayered CSS always wins. Operational patterns such as filter summaries and toolbars are optional: import patterns.css only in the layouts that use them.',
-			patternsLabel: 'Optional patterns',
+				'Styles use cascade layers, so your own unlayered CSS always wins. Components import their own recipes, so pages carry only the CSS they use.',
 			firstTitle: '3. Build your first screen',
 			firstSubtitle: 'The preview and the code come from the same component.',
 			iconsTitle: '4. Icons that fit each page',
@@ -45,11 +42,11 @@
 			schemeLabel: 'Appearance control',
 			schemeNote: 'Place the script and controller once, at the root. Try it in',
 			schemeLink: 'Appearance',
-			upgradeTitle: 'Moving from 1.x to 2.0?',
+			upgradeTitle: 'Moving from 2.x to 3.1?',
 			upgradeIntro:
-				'Lumen keeps component props and behavior, while replacing glass surfaces and decorative gradients with clean surfaces and shared semantic tones. Replace removed CSS tokens using the migration table, then check your theme in light and dark.',
+				'Version 3 renames components so names say what they are, moves overlays to the top layer and leaves one recipe per role. Run the codemod, follow the recipes for what it lists, then check your app in light and dark.',
 			upgradeNote: 'Details are in the',
-			upgradeLink: 'upgrade notes',
+			upgradeLink: 'upgrade guide',
 			issueNote: 'Found a problem?',
 			issueLink: 'Share it on GitHub',
 			issueEnd: 'with the version and a small example.',
@@ -69,8 +66,7 @@
 			stylesIntro:
 				'En SvelteKit, hazlo en el layout raíz. @renui/svelte/styles incluye tokens, estilos base, layouts y utilidades. La copia integrada está en inglés por defecto; para usar español, llama a setRenLocale con renEs como se muestra aquí.',
 			stylesNote:
-				'Los estilos usan capas de cascada, así que tu CSS sin capa siempre gana. Los patrones operativos, como resúmenes de filtros y barras de herramientas, son opcionales: importa patterns.css solo en los layouts que los usan.',
-			patternsLabel: 'Patrones opcionales',
+				'Los estilos usan capas de cascada, así que tu CSS sin capa siempre gana. Los componentes importan sus propias recetas, así las páginas solo incluyen el CSS que usan.',
 			firstTitle: '3. Crea tu primera pantalla',
 			firstSubtitle: 'La vista previa y el código provienen del mismo componente.',
 			iconsTitle: '4. Iconos a la medida de cada página',
@@ -87,11 +83,11 @@
 			schemeLabel: 'Control de apariencia',
 			schemeNote: 'Coloca el script y el controlador una sola vez, en la raíz. Pruébalo en',
 			schemeLink: 'Apariencia',
-			upgradeTitle: '¿Pasas de 1.x a 2.0?',
+			upgradeTitle: '¿Pasas de 2.x a 3.1?',
 			upgradeIntro:
-				'Lumen conserva las props y el comportamiento de los componentes y sustituye el cristal y los degradados decorativos por superficies limpias y tonos semánticos compartidos. Reemplaza los tokens CSS retirados con la tabla de migración y revisa tu tema en claro y oscuro.',
-			upgradeNote: 'Más detalles en las',
-			upgradeLink: 'notas de versión',
+				'La versión 3 renombra los componentes para que su nombre diga qué son, mueve las capas superpuestas a la capa superior y deja una sola receta por rol. Ejecuta el codemod, sigue las recetas de lo que liste y revisa tu aplicación en claro y oscuro.',
+			upgradeNote: 'Más detalles en la',
+			upgradeLink: 'guía de migración',
 			issueNote: '¿Encontraste un problema?',
 			issueLink: 'Compártelo en GitHub',
 			issueEnd: 'con la versión y un ejemplo pequeño.',
@@ -106,70 +102,75 @@
 </script>
 
 <div class="ren-stack ren-stack--xl ren-min-width--0">
-	<PageHeader title={t.title} subtitle={t.subtitle} icon={BookOpen} size="xl" />
+	<Heading level={1} title={t.title} description={t.subtitle} icon={BookOpen} />
 
 	<Alert color="info" title={`RenUI ${renVersion} · Svelte ${sveltePeer}`}>{t.requirement}</Alert>
 
-	<Card spaced>
-		{#snippet header()}<Title title={t.installTitle} level={2} size="lg" />{/snippet}
+	<Card>
+		{#snippet header()}<Heading title={t.installTitle} level={2} size="lg" />{/snippet}
 		<div class="ren-stack ren-stack--sm ren-min-width--0">
 			<InstallCommand packages={['@renui/svelte', '@lucide/svelte']} />
-			<p class="ren-text--sm ren-text--muted ren-margin--none">
+			<p class="ren-text--sm ren-text--muted">
 				<code>@lucide/svelte</code>
 				{t.installNote}
 			</p>
 		</div>
 	</Card>
 
-	<Card spaced>
-		{#snippet header()}<Title title={t.stylesTitle} level={2} size="lg" />{/snippet}
+	<Card>
+		{#snippet header()}<Heading title={t.stylesTitle} level={2} size="lg" />{/snippet}
 		<div class="ren-stack ren-stack--md ren-min-width--0">
-			<p class="ren-margin--none">{t.stylesIntro}</p>
+			<p>{t.stylesIntro}</p>
 			<CodeBlock code={data.rootLayout} label="src/routes/+layout.svelte" />
-			<p class="ren-text--sm ren-text--muted ren-margin--none">{t.stylesNote}</p>
-			<CodeBlock code={PATTERNS_IMPORT} label={t.patternsLabel} />
+			<p class="ren-text--sm ren-text--muted">{t.stylesNote}</p>
 		</div>
 	</Card>
 
 	<section class="ren-stack ren-stack--md" aria-labelledby="first-screen">
-		<Title id="first-screen" title={t.firstTitle} subtitle={t.firstSubtitle} level={2} size="lg" />
+		<Heading
+			id="first-screen"
+			title={t.firstTitle}
+			description={t.firstSubtitle}
+			level={2}
+			size="lg"
+		/>
 		<div class="ren-grid ren-grid--columns-2 ren-grid--gap-lg">
 			<QuickStart />
-			<Card spaced><CodeBlock code={data.quickStartCode} label="src/routes/+page.svelte" /></Card>
+			<Card><CodeBlock code={data.quickStartCode} label="src/routes/+page.svelte" /></Card>
 		</div>
 	</section>
 
-	<Card spaced>
-		{#snippet header()}<Title title={t.iconsTitle} level={2} size="lg" />{/snippet}
+	<Card>
+		{#snippet header()}<Heading title={t.iconsTitle} level={2} size="lg" />{/snippet}
 		<div class="ren-stack ren-stack--md ren-min-width--0">
-			<p class="ren-margin--none">{t.iconsIntro}</p>
+			<p>{t.iconsIntro}</p>
 			<CodeBlock code={data.icons} label={t.iconsLabel} />
 			<Collapse title={t.registryTitle}>
 				<div class="ren-stack ren-stack--sm ren-min-width--0">
-					<p class="ren-text--sm ren-text--muted ren-margin--none">{t.registryNote}</p>
+					<p class="ren-text--sm ren-text--muted">{t.registryNote}</p>
 					<CodeBlock code={data.iconRegistry} label={t.registryLabel} />
 				</div>
 			</Collapse>
 		</div>
 	</Card>
 
-	<Card spaced>
-		{#snippet header()}<Title title={t.schemeTitle} level={2} size="lg" />{/snippet}
+	<Card>
+		{#snippet header()}<Heading title={t.schemeTitle} level={2} size="lg" />{/snippet}
 		<div class="ren-stack ren-stack--md ren-min-width--0">
-			<p class="ren-margin--none">{t.schemeIntro}</p>
+			<p>{t.schemeIntro}</p>
 			<CodeBlock code={data.colorScheme} label={t.schemeLabel} />
-			<p class="ren-text--sm ren-text--muted ren-margin--none">
+			<p class="ren-text--sm ren-text--muted">
 				{t.schemeNote}
 				<a href={link('/settings')} class="ren-text--primary">{t.schemeLink}</a>.
 			</p>
 		</div>
 	</Card>
 
-	<Card spaced>
-		{#snippet header()}<Title title={t.upgradeTitle} level={2} size="lg" />{/snippet}
+	<Card>
+		{#snippet header()}<Heading title={t.upgradeTitle} level={2} size="lg" />{/snippet}
 		<div class="ren-stack ren-stack--md ren-min-width--0">
-			<p class="ren-margin--none">{t.upgradeIntro}</p>
-			<p class="ren-text--sm ren-text--muted ren-margin--none">
+			<p>{t.upgradeIntro}</p>
+			<p class="ren-text--sm ren-text--muted">
 				{t.upgradeNote}
 				<a href={`${docsUrl}/UPGRADE.md`} class="ren-text--primary">{t.upgradeLink}</a>.
 				{t.issueNote}
@@ -180,13 +181,13 @@
 	</Card>
 
 	<div class="ren-grid ren-grid--columns-2 ren-grid--gap-md">
-		<QuickAccessCard
+		<Card
 			href={link('/components')}
 			title={t.componentsTitle}
 			description={t.componentsText}
 			icon={Boxes}
 		/>
-		<QuickAccessCard
+		<Card
 			href={link('/forms')}
 			title={t.formsTitle}
 			description={t.formsText}

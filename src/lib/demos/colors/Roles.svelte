@@ -13,10 +13,10 @@
 
 <div class="ren-grid ren-grid--cards ren-grid--gap-md">
 	{#each ROLES as { role, meaning } (role)}
-		<Card title={role} subtitle={meaning} spaced>
+		<Card title={role} description={meaning}>
 			<div class="ren-flex ren-flex--wrap ren-align-items--center ren-flex--gap-xs">
 				<Button color={role} size="sm">solid</Button>
-				<Chip color={role} size="sm">soft</Chip>
+				<Chip color={role}>soft</Chip>
 				<span class="ren-text--sm ren-font--medium ren-text--{role}">accent</span>
 			</div>
 		</Card>

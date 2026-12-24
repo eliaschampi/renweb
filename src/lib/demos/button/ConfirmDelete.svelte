@@ -10,7 +10,7 @@
 </Button>
 
 <Dialog bind:open title="Delete this record?" size="sm">
-	<p class="ren-margin--none">You cannot undo this action.</p>
+	<p>You cannot undo this action.</p>
 
 	{#snippet footer()}
 		<Button variant="ghost" onclick={() => (open = false)}>Cancel</Button>

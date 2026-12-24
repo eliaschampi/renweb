@@ -10,7 +10,7 @@
 	{#each ROLES as color, index (color)}
 		<div class="ren-stack ren-stack--xs">
 			<Slider bind:value={values[index]} label={color} {color} showValue />
-			<Progress value={values[index]} {color} striped animated aria-label={color} />
+			<Progress value={values[index]} {color} animated aria-label={color} />
 		</div>
 	{/each}
 </div>

@@ -31,7 +31,7 @@
 
 	{#snippet row({ row })}
 		<td class="ren-font--medium">{row.customer}</td>
-		<td><Chip color={STATUS[row.status].color} size="sm">{STATUS[row.status].label}</Chip></td>
+		<td><Chip color={STATUS[row.status].color}>{STATUS[row.status].label}</Chip></td>
 		<td class="ren-text--right">{row.total}</td>
 	{/snippet}
 </Table>

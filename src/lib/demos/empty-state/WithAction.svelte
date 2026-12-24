@@ -5,7 +5,7 @@
 
 <EmptyState
 	icon={UserPlus}
-	iconColor="primary"
+	color="primary"
 	title="Add your first customer"
 	description="Customers you add will appear in this list."
 >

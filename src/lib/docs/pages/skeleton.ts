@@ -37,5 +37,9 @@ export default {
 			default: '1',
 			text: { en: 'Number of text lines.', es: 'Número de líneas de texto.' }
 		}
-	]
+	],
+	propsNote: {
+		en: 'Also accepts class.',
+		es: 'También acepta class.'
+	}
 } satisfies Doc<SkeletonProps>;

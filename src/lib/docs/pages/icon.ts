@@ -16,11 +16,11 @@ export default {
 	avoid: {
 		en: [
 			'Buttons and fields: pass icon to the component itself',
-			'An icon in a soft tile: use IconBadge'
+			'An icon in a soft tile: use IconTile'
 		],
 		es: [
 			'Botones y campos: pasa icon al propio componente',
-			'Un icono en un fondo suave: usa IconBadge'
+			'Un icono en un fondo suave: usa IconTile'
 		]
 	},
 	sections: [
@@ -46,8 +46,10 @@ export default {
 		{
 			name: 'size',
 			type: 'RenSize | string',
-			default: "'md'",
-			text: { en: 'Scale value or a CSS size.', es: 'Valor de la escala o tamaño CSS.' }
+			text: {
+				en: 'Scale value or CSS length. Fits the control that holds it, 18px on its own.',
+				es: 'Valor de la escala o longitud CSS. Se ajusta al control que lo contiene, 18px por sí solo.'
+			}
 		},
 		{
 			name: 'color',
@@ -58,8 +60,11 @@ export default {
 		{
 			name: 'stroke',
 			type: 'number',
-			default: '2',
-			text: { en: 'Stroke width.', es: 'Grosor del trazo.' }
+			default: '1.5',
+			text: {
+				en: 'Line width in pixels, the same at every size.',
+				es: 'Grosor de línea en píxeles, igual en todos los tamaños.'
+			}
 		},
 		{
 			name: 'aria-label',
@@ -69,5 +74,9 @@ export default {
 				es: 'Nombre accesible de un icono con significado.'
 			}
 		}
-	]
+	],
+	propsNote: {
+		en: 'Also accepts class.',
+		es: 'También acepta class.'
+	}
 } satisfies Doc<IconProps>;

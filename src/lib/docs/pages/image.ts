@@ -62,6 +62,41 @@ export default {
 			name: 'srcset',
 			type: 'string',
 			text: { en: 'Native responsive sources.', es: 'Fuentes adaptables nativas.' }
+		},
+		{
+			name: 'sizes',
+			type: 'string',
+			text: { en: 'Sizes for srcset.', es: 'Tamaños para srcset.' }
+		},
+		{
+			name: 'width',
+			type: 'number',
+			text: {
+				en: 'Intrinsic width in px; with height keeps the ratio with no layout shift.',
+				es: 'Ancho intrínseco en px; con height conserva la proporción sin saltos.'
+			}
+		},
+		{
+			name: 'height',
+			type: 'number',
+			text: { en: 'Intrinsic height in px.', es: 'Alto intrínseco en px.' }
+		},
+		{
+			name: 'fetchpriority',
+			type: "'high' | 'low' | 'auto'",
+			text: { en: 'Native fetch priority.', es: 'Prioridad de descarga nativa.' }
+		},
+		{
+			name: 'errorLabel',
+			type: 'string',
+			text: {
+				en: 'Message when the image fails to load.',
+				es: 'Mensaje cuando la imagen no carga.'
+			}
 		}
-	]
+	],
+	propsNote: {
+		en: 'Also accepts class, onload and onerror.',
+		es: 'También acepta class, onload y onerror.'
+	}
 } satisfies Doc<ImageProps>;

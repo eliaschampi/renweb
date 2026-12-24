@@ -8,7 +8,7 @@
 
 <Button variant="border" onclick={() => (open = true)}>Read the policy</Button>
 
-<Dialog bind:open title="Privacy policy" scrollable>
+<Dialog bind:open title="Privacy policy">
 	{#each CHAPTERS as chapter (chapter)}
 		<p>{chapter}</p>
 	{/each}

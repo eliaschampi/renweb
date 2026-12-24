@@ -7,5 +7,5 @@
 <Button variant="border" onclick={() => (open = true)}>Open dialog</Button>
 
 <Dialog bind:open title="Terms of use" size="sm">
-	<p class="ren-margin--none">Close this with the button, the Escape key or the backdrop.</p>
+	<p>Close this with the button, the Escape key or the backdrop.</p>
 </Dialog>

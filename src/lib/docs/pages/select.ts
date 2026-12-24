@@ -41,8 +41,8 @@ export default {
 			id: 'options',
 			title: { en: 'Values and labels', es: 'Valores y etiquetas' },
 			text: {
-				en: 'Use objects when what you store differs from what you show. An option can also be disabled. Clearable is on by default, so required choices usually set clearable to false.',
-				es: 'Usa objetos cuando lo que guardas difiere de lo que muestras. Una opción también puede estar deshabilitada. Clearable está activo por defecto, así que las opciones obligatorias suelen poner clearable en false.'
+				en: 'Use objects when what you store differs from what you show. An option can also be disabled. Clearable is on by default unless the field is required; set clearable to false to hide it always.',
+				es: 'Usa objetos cuando lo que guardas difiere de lo que muestras. Una opción también puede estar deshabilitada. Clearable está activo por defecto salvo que el campo sea obligatorio; pon clearable en false para ocultarlo siempre.'
 			},
 			demo: 'Options'
 		},
@@ -101,8 +101,11 @@ export default {
 		{
 			name: 'clearable',
 			type: 'boolean',
-			default: 'true',
-			text: { en: 'Shows a clear button.', es: 'Muestra un botón para limpiar.' }
+			default: 'true, unless required',
+			text: {
+				en: 'Shows a clear button while a value is selected.',
+				es: 'Muestra un botón para limpiar mientras hay un valor.'
+			}
 		},
 		{
 			name: 'hint',
@@ -144,6 +147,27 @@ export default {
 			}
 		},
 		{
+			name: 'color',
+			type: "'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info'",
+			default: "'primary'",
+			text: { en: 'Accent while focused.', es: 'Acento al tener el foco.' }
+		},
+		{
+			name: 'width',
+			type: 'string',
+			default: "'100%'",
+			text: { en: 'CSS width of the field.', es: 'Ancho CSS del campo.' }
+		},
+		{
+			name: 'searchMode',
+			type: "'client' | 'server'",
+			default: "'client'",
+			text: {
+				en: 'server leaves filtering to onsearch; see RemoteSelect.',
+				es: 'server deja el filtrado en onsearch; consulta RemoteSelect.'
+			}
+		},
+		{
 			name: 'size',
 			type: "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
 			default: "'md'",
@@ -159,6 +183,25 @@ export default {
 			name: 'onchange',
 			type: '(value: SelectValue | null) => void',
 			text: { en: 'Runs when the value changes.', es: 'Se ejecuta al cambiar el valor.' }
+		},
+		{
+			name: 'onsearch',
+			type: '(query: string) => void',
+			text: { en: 'Query typed in searchable mode.', es: 'Consulta escrita en modo searchable.' }
+		},
+		{
+			name: 'onopen',
+			type: '() => void',
+			text: { en: 'The list opened.', es: 'Se abrió la lista.' }
+		},
+		{
+			name: 'onclose',
+			type: '() => void',
+			text: { en: 'The list closed.', es: 'Se cerró la lista.' }
 		}
-	]
+	],
+	propsNote: {
+		en: 'Also accepts id, aria-label and class.',
+		es: 'También acepta id, aria-label y class.'
+	}
 } satisfies Doc<SelectProps>;

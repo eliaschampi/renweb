@@ -44,8 +44,12 @@ export default {
 		},
 		{
 			name: 'onclick',
-			type: '() => void',
-			text: { en: 'Runs when pressed.', es: 'Se ejecuta al pulsar.' }
+			type: '(event: MouseEvent) => void',
+			text: { en: 'Runs when pressed, with the event.', es: 'Se ejecuta al pulsar, con el evento.' }
 		}
-	]
+	],
+	propsNote: {
+		en: 'Also accepts class.',
+		es: 'También acepta class.'
+	}
 } satisfies Doc<TagOptionProps>;

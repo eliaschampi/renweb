@@ -8,6 +8,6 @@
 
 <div class="ren-grid ren-grid--cards ren-grid--gap-md">
 	{#each PLANS as name (name)}
-		<Card clickable selected={name === plan} title={name} spaced onclick={() => (plan = name)} />
+		<Card selected={name === plan} title={name} onclick={() => (plan = name)} />
 	{/each}
 </div>

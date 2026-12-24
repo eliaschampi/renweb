@@ -100,5 +100,9 @@ export default {
 			type: '(value: number) => void',
 			text: { en: 'Runs when the value is committed.', es: 'Se ejecuta al confirmar el valor.' }
 		}
-	]
+	],
+	propsNote: {
+		en: 'Also accepts name, id, aria-label and class.',
+		es: 'También acepta name, id, aria-label y class.'
+	}
 } satisfies Doc<SliderProps>;

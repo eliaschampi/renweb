@@ -53,8 +53,8 @@ export default {
 			name: 'tabs',
 			type: 'Tab[]',
 			text: {
-				en: 'Tabs: value, label, icon, disabled, content.',
-				es: 'Pestañas: value, label, icon, disabled, content.'
+				en: 'Tabs: value, label, icon, ariaLabel, disabled, content.',
+				es: 'Pestañas: value, label, icon, ariaLabel, disabled, content.'
 			}
 		},
 		{
@@ -71,8 +71,12 @@ export default {
 		},
 		{
 			name: 'onchange',
-			type: '(value, previousValue) => void',
+			type: '(value: string | number, previousValue: string | number | undefined) => void',
 			text: { en: 'Runs when the tab changes.', es: 'Se ejecuta al cambiar de pestaña.' }
 		}
-	]
+	],
+	propsNote: {
+		en: 'Also accepts aria-label and class.',
+		es: 'También acepta aria-label y class.'
+	}
 } satisfies Doc<TabsProps>;

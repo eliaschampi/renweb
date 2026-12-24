@@ -74,10 +74,25 @@ export default {
 			text: { en: 'Disables it.', es: 'Lo deshabilita.' }
 		},
 		{
+			name: 'size',
+			type: "'sm' | 'md'",
+			default: "'md'",
+			text: { en: 'Size.', es: 'Tamaño.' }
+		},
+		{
 			name: 'color',
 			type: "'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info'",
 			default: "'primary'",
 			text: { en: 'Semantic color.', es: 'Color semántico.' }
+		},
+		{
+			name: 'onchange',
+			type: '(value: unknown, event: Event) => void',
+			text: { en: 'Runs when it changes.', es: 'Se ejecuta al cambiar.' }
 		}
-	]
+	],
+	propsNote: {
+		en: 'Also accepts id, aria-label and children for a custom label.',
+		es: 'También acepta id, aria-label y children para una etiqueta propia.'
+	}
 } satisfies Doc<RadioProps>;

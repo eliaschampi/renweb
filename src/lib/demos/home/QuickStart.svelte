@@ -7,7 +7,7 @@
 	const message = $derived(`${name.trim()} is ready. This only lives in your browser.`);
 </script>
 
-<Card title="Your first screen" subtitle="Try the components right here" spaced>
+<Card title="Your first screen" description="Try the components right here">
 	<form
 		class="ren-stack ren-stack--md"
 		onsubmit={(event) => {

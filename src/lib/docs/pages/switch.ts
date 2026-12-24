@@ -72,5 +72,9 @@ export default {
 			type: '(checked: boolean, event: Event) => void',
 			text: { en: 'Runs when it changes.', es: 'Se ejecuta al cambiar.' }
 		}
-	]
+	],
+	propsNote: {
+		en: 'Also accepts id, aria-label and children for a custom label.',
+		es: 'También acepta id, aria-label y children para una etiqueta propia.'
+	}
 } satisfies Doc<SwitchProps>;

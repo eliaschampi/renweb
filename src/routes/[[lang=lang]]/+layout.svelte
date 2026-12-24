@@ -1,23 +1,16 @@
 <script lang="ts">
-	import ChevronDown from '@lucide/svelte/icons/chevron-down';
-	import ChevronUp from '@lucide/svelte/icons/chevron-up';
 	import Languages from '@lucide/svelte/icons/languages';
 	import Sparkles from '@lucide/svelte/icons/sparkles';
-	import X from '@lucide/svelte/icons/x';
-	import { onMount, tick, type Snippet } from 'svelte';
+	import { onMount, type Snippet } from 'svelte';
 	import {
+		AppShell,
 		Button,
-		Dropdown,
-		DropdownItem,
-		Icon,
-		IconBadge,
-		Navbar,
+		IconTile,
 		SegmentedControl,
-		Sidebar,
-		SidebarItem,
 		Toaster,
 		renEs,
-		setRenLocale
+		setRenLocale,
+		type NavItem as ShellNavItem
 	} from '@renui/svelte';
 	import { ColorSchemeScript } from '@renui/svelte/color-scheme';
 	import '@renui/svelte/styles';
@@ -27,9 +20,9 @@
 		setThemePreference,
 		themeChoices
 	} from '$lib/color-scheme.svelte';
-	import { navigationMode, setNavigationMode } from '$lib/navigation-mode.svelte';
+	import { navigationRail } from '$lib/navigation-rail.svelte';
 	import { LANGS, currentLang, link, sitePath, type Lang } from '$lib/i18n';
-	import { NAVIGATION, isGroup, navItemFor, pageTitle, type NavGroup } from '$lib/navigation';
+	import { NAVIGATION, isGroup, navItemFor, pageTitle } from '$lib/navigation';
 	import {
 		libraryUrl,
 		renVersion,
@@ -42,14 +35,10 @@
 
 	const { children }: { children: Snippet } = $props();
 
-	// Mismo umbral que el shell de RenUI (GUIDE §4): por debajo, el menú es un panel móvil.
-	const MOBILE_MEDIA_QUERY = '(max-width: 64rem)';
-
 	const COPY = {
 		en: {
 			navigation: 'Main navigation',
 			home: 'RenUI, home',
-			closeNavigation: 'Close navigation',
 			theme: 'Interface theme',
 			otherLanguage: 'Leer en español',
 			issue: 'Report an issue',
@@ -58,7 +47,6 @@
 		es: {
 			navigation: 'Navegación principal',
 			home: 'RenUI, inicio',
-			closeNavigation: 'Cerrar navegación',
 			theme: 'Tema de la interfaz',
 			otherLanguage: 'Read in English',
 			issue: 'Reportar un problema',
@@ -75,28 +63,33 @@
 		currentLang() === 'es' ? { ...siteLocales.es, messages: renEs } : siteLocales.en
 	);
 
-	let isMobile = $state(false);
-	let mobileOpen = $state(false);
-	let shell: HTMLDivElement;
-	let navigationTrigger: HTMLElement | null = null;
-
 	const path = $derived(sitePath());
 	const item = $derived(navItemFor(path));
+	const title = $derived(pageTitle(item, lang));
 	const themeOptions = $derived(
 		themeChoices.map(({ value, icon, label }) => ({ value, icon, ariaLabel: label[lang] }))
 	);
-	const collapsed = $derived(navigationMode.preference === 'collapsed' && !isMobile);
-	const drawerOpen = $derived(mobileOpen && isMobile);
-	const title = $derived(pageTitle(item, lang));
-
-	/** Grupos abiertos a mano; sin elección, se abre el que contiene la página actual. */
-	let openedGroups = $state<Record<string, boolean>>({});
-	const groupHasPage = (group: NavGroup): boolean => group.items.some((entry) => entry === item);
-	const groupOpen = (group: NavGroup): boolean => openedGroups[group.id] ?? groupHasPage(group);
-
-	function toggleGroup(group: NavGroup): void {
-		openedGroups[group.id] = !groupOpen(group);
-	}
+	const items = $derived<ShellNavItem[]>(
+		NAVIGATION.map((entry) =>
+			isGroup(entry)
+				? {
+						label: entry.label[lang],
+						icon: entry.icon,
+						items: entry.items.map((child) => ({
+							label: child.label[lang],
+							href: link(child.path),
+							icon: child.icon,
+							current: child === item
+						}))
+					}
+				: {
+						label: entry.label[lang],
+						href: link(entry.path),
+						icon: entry.icon,
+						current: entry === item
+					}
+		)
+	);
 
 	const absoluteUrl = (target: Lang): string => {
 		const prefix = target === 'es' ? '/es' : '';
@@ -109,65 +102,6 @@
 	});
 
 	onMount(colorScheme.start);
-
-	onMount(() => {
-		const query = window.matchMedia(MOBILE_MEDIA_QUERY);
-		const sync = (): void => {
-			isMobile = query.matches;
-			if (!isMobile) mobileOpen = false;
-		};
-		sync();
-		query.addEventListener('change', sync);
-		return () => query.removeEventListener('change', sync);
-	});
-
-	function drawerControls(): HTMLElement[] {
-		return [...shell.querySelectorAll<HTMLElement>('nav a[href], nav button:not([disabled])')];
-	}
-
-	async function toggleSidebar(): Promise<void> {
-		if (!isMobile) {
-			setNavigationMode(collapsed ? 'expanded' : 'collapsed');
-			return;
-		}
-		if (mobileOpen) {
-			closeDrawer();
-			return;
-		}
-		navigationTrigger =
-			document.activeElement instanceof HTMLElement ? document.activeElement : null;
-		mobileOpen = true;
-		await tick();
-		drawerControls()[0]?.focus();
-	}
-
-	function closeDrawer(): void {
-		if (!mobileOpen) return;
-		mobileOpen = false;
-		navigationTrigger?.focus();
-		navigationTrigger = null;
-	}
-
-	/** El panel móvil es modal: Escape lo cierra y Tab no sale de él. */
-	function handleDrawerKeydown(event: KeyboardEvent): void {
-		if (!drawerOpen) return;
-		if (event.key === 'Escape') {
-			event.preventDefault();
-			closeDrawer();
-			return;
-		}
-		if (event.key !== 'Tab') return;
-		const controls = drawerControls();
-		const first = controls[0];
-		const last = controls.at(-1);
-		if (event.shiftKey && document.activeElement === first) {
-			event.preventDefault();
-			last?.focus();
-		} else if (!event.shiftKey && document.activeElement === last) {
-			event.preventDefault();
-			first?.focus();
-		}
-	}
 </script>
 
 <svelte:head>
@@ -187,152 +121,99 @@
 </svelte:head>
 
 <ColorSchemeScript {...colorSchemeOptions} />
-<svelte:window onkeydown={handleDrawerKeydown} />
 
-<div
-	bind:this={shell}
-	class="ren-dashboard-layout"
-	class:ren-sidebar--is-collapsed={collapsed}
-	class:ren-sidebar--mobile-open={drawerOpen}
->
-	<Sidebar {collapsed} mobileOpen={drawerOpen} aria-label={t.navigation}>
-		{#snippet header()}
-			<div
-				class="ren-flex ren-align-items--center ren-flex--gap-sm ren-min-width--0"
-				class:ren-justify--between={isMobile}
-				class:ren-justify--center={collapsed}
-			>
-				<a
-					href={link('/')}
-					class="ren-flex ren-align-items--center ren-flex--gap-sm ren-min-width--0 ren-text-decoration--none"
-					aria-label={collapsed ? t.home : undefined}
-					onclick={closeDrawer}
-				>
-					<IconBadge icon={Sparkles} color="primary" size="md" />
-					{#if !collapsed}
-						<span class="ren-stack ren-stack--2xs ren-min-width--0">
-							<strong class="ren-text--lg">RenUI</strong>
-							<span class="ren-text--xs ren-text--muted">v{renVersion} · Svelte 5</span>
-						</span>
-					{/if}
-				</a>
-				{#if isMobile}
-					<Button
-						variant="ghost"
-						size="sm"
-						icon={X}
-						aria-label={t.closeNavigation}
-						onclick={closeDrawer}
-					/>
-				{/if}
-			</div>
-		{/snippet}
+<AppShell {items} bind:rail={navigationRail.rail} aria-label={t.navigation}>
+	{#snippet header()}
+		<a class="brand" href={link('/')} aria-label={t.home}>
+			<IconTile icon={Sparkles} color="primary" size="md" />
+			<span class="brand__text">
+				<strong class="ren-text--lg">RenUI</strong>
+				<span class="ren-text--xs ren-text--muted">v{renVersion} · Svelte 5</span>
+			</span>
+		</a>
+	{/snippet}
 
-		{#each NAVIGATION as entry (isGroup(entry) ? entry.id : entry.path)}
-			{#if isGroup(entry)}
-				{#if collapsed}
-					<Dropdown placement="right-start" class="ren-width--full">
-						{#snippet trigger(props)}
-							<SidebarItem {...props} collapsed current={groupHasPage(entry)}>
-								{#snippet icon()}<Icon icon={entry.icon} />{/snippet}
-								{entry.label[lang]}
-							</SidebarItem>
-						{/snippet}
-						{#each entry.items as child (child.path)}
-							<DropdownItem href={link(child.path)} icon={child.icon}>
-								{child.label[lang]}
-							</DropdownItem>
-						{/each}
-					</Dropdown>
-				{:else}
-					{@const open = groupOpen(entry)}
-					<SidebarItem expanded={open} onclick={() => toggleGroup(entry)}>
-						{#snippet icon()}<Icon icon={entry.icon} />{/snippet}
-						<span class="ren-sidebar-nav-label">
-							<span>{entry.label[lang]}</span>
-							<Icon icon={open ? ChevronUp : ChevronDown} size="xs" />
-						</span>
-					</SidebarItem>
-					{#if open}
-						<div class="ren-sidebar-subitems">
-							{#each entry.items as child (child.path)}
-								<SidebarItem
-									href={link(child.path)}
-									level="sub"
-									current={child === item}
-									onclick={closeDrawer}
-								>
-									{#snippet icon()}<Icon icon={child.icon} size="sm" />{/snippet}
-									{child.label[lang]}
-								</SidebarItem>
-							{/each}
-						</div>
-					{/if}
-				{/if}
-			{:else}
-				<SidebarItem
-					href={link(entry.path)}
-					current={entry === item}
-					{collapsed}
-					onclick={closeDrawer}
-				>
-					{#snippet icon()}<Icon icon={entry.icon} />{/snippet}
-					{entry.label[lang]}
-				</SidebarItem>
-			{/if}
-		{/each}
-	</Sidebar>
-
-	<Navbar ontogglesidebar={toggleSidebar}>
-		{#snippet title()}{item.label[lang]}{/snippet}
-
-		{#snippet actions()}
-			<Button
-				variant="ghost"
-				size="sm"
-				icon={Languages}
-				href={link(path, otherLang)}
-				aria-label={t.otherLanguage}
-				title={t.otherLanguage}
-			>
-				{otherLang.toUpperCase()}
-			</Button>
+	{#snippet actions()}
+		<Button
+			variant="ghost"
+			size="sm"
+			icon={Languages}
+			href={link(path, otherLang)}
+			aria-label={t.otherLanguage}
+			title={t.otherLanguage}
+		>
+			{otherLang.toUpperCase()}
+		</Button>
+		<span class="shell-github">
 			<Button variant="ghost" size="sm" href={libraryUrl}>GitHub</Button>
-			<SegmentedControl
-				value={colorScheme.preference}
-				options={themeOptions}
-				iconOnly
-				aria-label={t.theme}
-				onchange={setThemePreference}
-			/>
-		{/snippet}
-	</Navbar>
+		</span>
+		<SegmentedControl
+			value={colorScheme.preference}
+			options={themeOptions}
+			aria-label={t.theme}
+			onchange={setThemePreference}
+		/>
+	{/snippet}
 
-	<main class="ren-dashboard-layout__content" inert={drawerOpen}>
-		<div class="ren-container ren-container--ultrawide ren-min-width--0">
-			{#key lang}
-				{@render children()}
-			{/key}
-			<footer
-				class="ren-flex ren-flex--wrap ren-flex--gap-md ren-margin-top--lg ren-padding-y--md ren-text--sm ren-text--muted"
-			>
-				<span>RenUI v{renVersion} · MIT</span>
-				<a class="ren-text--muted" href={packageUrl}>npm</a>
-				<a class="ren-text--muted" href={`${libraryUrl}/issues`}>{t.issue}</a>
-				<a class="ren-text--muted" href={`${repositoryUrl}/blob/main/CONTRIBUTING.md`}>
-					{t.contribute}
-				</a>
-			</footer>
-		</div>
-	</main>
+	{#key lang}
+		{@render children()}
+	{/key}
 
-	<button
-		type="button"
-		class="ren-mobile-overlay ren-border--none"
-		aria-label={t.closeNavigation}
-		tabindex="-1"
-		onclick={closeDrawer}
-	></button>
-</div>
+	<footer
+		class="ren-flex ren-flex--wrap ren-flex--gap-md ren-padding-y--md ren-text--sm ren-text--muted"
+	>
+		<span>RenUI v{renVersion} · MIT</span>
+		<a class="ren-text--muted" href={packageUrl}>npm</a>
+		<a class="ren-text--muted" href={`${libraryUrl}/issues`}>{t.issue}</a>
+		<a class="ren-text--muted" href={`${repositoryUrl}/blob/main/CONTRIBUTING.md`}>
+			{t.contribute}
+		</a>
+	</footer>
+</AppShell>
 
 <Toaster {toaster} placement="bottom-end" />
+
+<style>
+	.brand {
+		display: flex;
+		align-items: center;
+		gap: var(--ren-space-sm);
+		min-inline-size: 0;
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.brand__text {
+		display: flex;
+		flex-direction: column;
+		min-inline-size: 0;
+		line-height: var(--ren-line-height-tight);
+	}
+
+	.shell-github {
+		display: contents;
+	}
+
+	/* En pantallas estrechas el título de la página necesita el espacio; el
+	   repositorio sigue en el pie. */
+	@media (width < 44rem) {
+		.shell-github {
+			display: none;
+		}
+	}
+
+	/* En el riel solo cabe la marca; el nombre sigue disponible para lectores de pantalla. */
+	@container (width < 8rem) {
+		.brand {
+			justify-content: center;
+		}
+
+		.brand__text {
+			position: absolute;
+			inline-size: 1px;
+			block-size: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+		}
+	}
+</style>

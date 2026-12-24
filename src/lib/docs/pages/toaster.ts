@@ -34,6 +34,7 @@ export default {
 		{
 			name: 'placement',
 			type: "'top-end' | 'top-center' | 'bottom-end' | 'bottom-center'",
+			default: "'top-end'",
 			text: { en: 'Where messages appear.', es: 'Dónde aparecen los mensajes.' }
 		},
 		{ name: 'class', type: 'string', text: { en: 'Extra class.', es: 'Clase adicional.' } }

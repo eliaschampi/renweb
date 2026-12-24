@@ -11,4 +11,4 @@
 	let view = $state<string | number>('grid');
 </script>
 
-<SegmentedControl bind:value={view} options={VIEWS} iconOnly size="sm" aria-label="View" />
+<SegmentedControl bind:value={view} options={VIEWS} size="sm" aria-label="View" />

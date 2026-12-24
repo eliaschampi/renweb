@@ -82,5 +82,9 @@ export default {
 			type: '(value: ToggleGroupValue[]) => void',
 			text: { en: 'Runs when it changes.', es: 'Se ejecuta al cambiar.' }
 		}
-	]
+	],
+	propsNote: {
+		en: 'Also accepts aria-label and class.',
+		es: 'También acepta aria-label y class.'
+	}
 } satisfies Doc<ToggleGroupProps>;

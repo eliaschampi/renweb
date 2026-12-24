@@ -28,7 +28,6 @@ import PanelTop from '@lucide/svelte/icons/panel-top';
 import PanelsTopLeft from '@lucide/svelte/icons/panels-top-left';
 import Rows3 from '@lucide/svelte/icons/rows-3';
 import SquareCheck from '@lucide/svelte/icons/square-check';
-import SquareStack from '@lucide/svelte/icons/square-stack';
 import Swatches from '@lucide/svelte/icons/swatch-book';
 import Table2 from '@lucide/svelte/icons/table-2';
 import Tag from '@lucide/svelte/icons/tag';
@@ -51,7 +50,6 @@ import MessagesSquare from '@lucide/svelte/icons/messages-square';
 import ImageIcon from '@lucide/svelte/icons/image';
 import Shapes from '@lucide/svelte/icons/shapes';
 import BadgeCheck from '@lucide/svelte/icons/badge-check';
-import Heading2 from '@lucide/svelte/icons/heading-2';
 import Minus from '@lucide/svelte/icons/minus';
 import ChevronsUpDown from '@lucide/svelte/icons/chevrons-up-down';
 import OctagonAlert from '@lucide/svelte/icons/octagon-alert';
@@ -62,7 +60,6 @@ import Circle from '@lucide/svelte/icons/circle';
 import Ellipsis from '@lucide/svelte/icons/ellipsis';
 import PanelLeft from '@lucide/svelte/icons/panel-left';
 import PanelRight from '@lucide/svelte/icons/panel-right';
-import Zap from '@lucide/svelte/icons/zap';
 import Type from '@lucide/svelte/icons/type';
 import type { IconComponent } from '@renui/svelte';
 import type { Lang, SitePath, Text } from '$lib/i18n';
@@ -198,16 +195,12 @@ export const COMPONENT_GROUPS: readonly NavGroup[] = [
 				es: 'Filas cortas con un título, una descripción y una acción.'
 			}),
 			component('card', 'Card', PanelTop, {
-				en: 'A surface that groups related content, with optional header and footer.',
-				es: 'Una superficie que agrupa contenido relacionado, con cabecera y pie opcionales.'
+				en: 'A surface that groups related content, with header, actions, media and footer.',
+				es: 'Una superficie que agrupa contenido relacionado, con cabecera, acciones, medios y pie.'
 			}),
-			component('dashboard-section', 'DashboardSection', SquareStack, {
-				en: 'A titled panel with its own actions, for dashboards and detail pages.',
-				es: 'Un panel con título y acciones propias, para dashboards y páginas de detalle.'
-			}),
-			component('info-item', 'InfoItem', Info, {
-				en: 'A label and its value, for reading the details of a record.',
-				es: 'Una etiqueta y su valor, para leer los detalles de un registro.'
+			component('facts', 'Facts', Info, {
+				en: 'Label and value pairs that describe a record.',
+				es: 'Pares de etiqueta y valor que describen un registro.'
 			}),
 			component('chip', 'Chip', Tag, {
 				en: 'Compact labels for statuses, categories and active filters.',
@@ -217,9 +210,9 @@ export const COMPONENT_GROUPS: readonly NavGroup[] = [
 				en: 'A person as a photo or as initials, in any size or color.',
 				es: 'Una persona como foto o como iniciales, en cualquier tamaño o color.'
 			}),
-			component('user-info', 'UserInfo', UserRound, {
+			component('person', 'Person', UserRound, {
 				en: 'An avatar with a name and a line of detail.',
-				es: 'Un avatar con nombre y una línea de detalle.'
+				es: 'Un avatar con un nombre y una línea de detalle.'
 			}),
 			component('stat-card', 'StatCard', Gauge, {
 				en: 'The key numbers of a dashboard.',
@@ -241,13 +234,9 @@ export const COMPONENT_GROUPS: readonly NavGroup[] = [
 				en: 'Lucide icons sized and colored with RenUI tokens.',
 				es: 'Iconos de Lucide con tamaño y color de los tokens de RenUI.'
 			}),
-			component('icon-badge', 'IconBadge', BadgeCheck, {
-				en: 'An icon on a soft tile, in any color role.',
-				es: 'Un icono sobre un fondo suave, en cualquier rol de color.'
-			}),
-			component('title', 'Title', Heading2, {
-				en: 'Headings with a separate level and size.',
-				es: 'Encabezados con nivel y tamaño independientes.'
+			component('icon-tile', 'IconTile', BadgeCheck, {
+				en: 'An icon on a soft tile, in any color role and size.',
+				es: 'Un icono sobre un fondo suave, en cualquier rol de color y tamaño.'
 			}),
 			component('divider', 'Divider', Minus, {
 				en: 'A line between groups of content, with an optional label.',
@@ -326,9 +315,17 @@ export const COMPONENT_GROUPS: readonly NavGroup[] = [
 		label: { en: 'Navigation', es: 'Navegación' },
 		icon: Compass,
 		items: [
-			component('page-header', 'PageHeader', Heading1, {
-				en: 'The title of a screen, its icon and its main actions.',
-				es: 'El título de una pantalla, su icono y sus acciones principales.'
+			component('heading', 'Heading', Heading1, {
+				en: 'A page or section title with its description, icon and actions.',
+				es: 'Un título de página o sección con descripción, icono y acciones.'
+			}),
+			component('app-shell', 'AppShell', PanelLeft, {
+				en: 'The application frame: navigation rail, mobile drawer and top bar, drawn from data.',
+				es: 'El marco de la aplicación: riel de navegación, panel móvil y barra superior, a partir de datos.'
+			}),
+			component('page-sidebar', 'PageSidebar', PanelRight, {
+				en: 'Filters beside content, and a panel on phones.',
+				es: 'Filtros junto al contenido, y un panel en móviles.'
 			}),
 			component('tabs', 'Tabs', PanelsTopLeft, {
 				en: 'Switch between sections of one page with a full keyboard model.',
@@ -337,18 +334,6 @@ export const COMPONENT_GROUPS: readonly NavGroup[] = [
 			component('pagination', 'Pagination', Ellipsis, {
 				en: 'Move through pages of results, with real links when you need them.',
 				es: 'Muévete entre páginas de resultados, con enlaces reales cuando los necesites.'
-			}),
-			component('sidebar', 'Sidebar', PanelLeft, {
-				en: 'The main navigation of an application, with the Navbar.',
-				es: 'La navegación principal de una aplicación, con Navbar.'
-			}),
-			component('page-sidebar', 'PageSidebar', PanelRight, {
-				en: 'Filters beside content, and a panel on phones.',
-				es: 'Filtros junto al contenido, y un panel en móviles.'
-			}),
-			component('quick-access-card', 'QuickAccessCard', Zap, {
-				en: 'Shortcut cards for a home screen.',
-				es: 'Tarjetas de acceso directo para una pantalla de inicio.'
 			})
 		]
 	}

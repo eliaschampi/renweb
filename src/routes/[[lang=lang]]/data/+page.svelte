@@ -13,8 +13,8 @@
 		Chip,
 		DashboardBarChart,
 		DashboardChart,
-		DashboardSection,
-		PageHeader,
+		Card,
+		Heading,
 		StatCard,
 		Table,
 		ToggleGroup,
@@ -23,7 +23,6 @@
 		type DashboardChartSeries,
 		type ToggleGroupValue
 	} from '@renui/svelte';
-	import '@renui/svelte/styles/patterns.css';
 	import {
 		PREVIOUS_PERIOD_GAP,
 		SIMULATED_LATENCY_MS,
@@ -165,12 +164,12 @@
 </script>
 
 <div class="ren-stack ren-stack--xl ren-min-width--0">
-	<PageHeader title={t.title} subtitle={t.subtitle} icon={ChartBar} size="xl">
+	<Heading level={1} title={t.title} description={t.subtitle} icon={ChartBar}>
 		{#snippet actions()}
 			<Button variant="border" icon={RefreshCw} {loading} onclick={refresh}>{t.refresh}</Button>
 		{/snippet}
-	</PageHeader>
-	<p class="ren-text--sm ren-text--muted ren-margin--none">
+	</Heading>
+	<p class="ren-text--sm ren-text--muted">
 		{t.notice}
 		<a href={sourceUrl('src/routes/[[lang=lang]]/data/+page.svelte')} class="ren-text--primary">
 			{t.source}
@@ -184,22 +183,22 @@
 		<StatCard title={t.total} value={currency(totalValue)} icon={Wallet} color="info" />
 	</div>
 
-	<div class="ren-dashboard-analytics-grid">
-		<DashboardSection title={t.trend} subtitle={t.trendSubtitle} icon={TrendingUp}>
+	<div class="ren-grid ren-grid--aside">
+		<Card title={t.trend} description={t.trendSubtitle} icon={TrendingUp}>
 			<DashboardChart series={TREND} valueFormat="number" aria-label={t.trendLabel} />
-		</DashboardSection>
+		</Card>
 
-		<DashboardSection title={t.byWorkspace} subtitle={t.byWorkspaceSubtitle} icon={ChartBar}>
+		<Card title={t.byWorkspace} description={t.byWorkspaceSubtitle} icon={ChartBar}>
 			<DashboardBarChart
 				data={VALUE_BY_WORKSPACE}
 				color="secondary"
 				valueFormat="currency"
 				aria-label={t.byWorkspaceLabel}
 			/>
-		</DashboardSection>
+		</Card>
 	</div>
 
-	<DashboardSection title={t.workspaces} subtitle={t.workspacesSubtitle} icon={Building2}>
+	<Card title={t.workspaces} description={t.workspacesSubtitle} icon={Building2}>
 		{#snippet actions()}
 			<ToggleGroup
 				bind:value={statusFilter}
@@ -233,12 +232,12 @@
 				<td class="ren-font--medium">{row.name}</td>
 				<td>{row.owner}</td>
 				<td
-					><Chip color={WORKSPACE_STATUS[row.status].color} size="sm"
+					><Chip color={WORKSPACE_STATUS[row.status].color}
 						>{WORKSPACE_STATUS[row.status].label[lang]}</Chip
 					></td
 				>
 				<td class="ren-text--right">{currency(row.value)}</td>
 			{/snippet}
 		</Table>
-	</DashboardSection>
+	</Card>
 </div>

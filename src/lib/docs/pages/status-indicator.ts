@@ -46,5 +46,9 @@ export default {
 			type: 'boolean',
 			text: { en: 'Shows the dot as on.', es: 'Muestra el punto como activo.' }
 		}
-	]
+	],
+	propsNote: {
+		en: 'Also accepts class.',
+		es: 'También acepta class.'
+	}
 } satisfies Doc<StatusIndicatorProps>;

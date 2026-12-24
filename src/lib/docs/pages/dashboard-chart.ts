@@ -66,7 +66,26 @@ export default {
 			name: 'height',
 			type: 'number',
 			default: '220',
-			text: { en: 'Height in pixels.', es: 'Altura en píxeles.' }
+			text: {
+				en: 'Least height in pixels; it grows with the card or column that holds it.',
+				es: 'Altura mínima en píxeles; crece con la tarjeta o columna que lo contiene.'
+			}
+		},
+		{
+			name: 'xLabelMaxLength',
+			type: 'number',
+			text: {
+				en: 'Hard cap for x-axis labels, ellipsis included.',
+				es: 'Límite máximo para las etiquetas del eje x, con puntos suspensivos.'
+			}
+		},
+		{
+			name: 'aria-label',
+			type: 'string',
+			text: {
+				en: 'Names the chart for screen readers.',
+				es: 'Nombra el gráfico para lectores de pantalla.'
+			}
 		},
 		{
 			name: 'valueFormat',

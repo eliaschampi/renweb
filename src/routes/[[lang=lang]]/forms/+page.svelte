@@ -14,13 +14,12 @@
 		Fieldset,
 		Input,
 		NumberInput,
-		PageHeader,
+		Heading,
 		SegmentedControl,
 		Select,
 		Slider,
 		Switch,
 		Textarea,
-		Title,
 		type SelectValue
 	} from '@renui/svelte';
 	import { currentLang } from '$lib/i18n';
@@ -158,17 +157,17 @@
 </script>
 
 <div class="ren-stack ren-stack--xl ren-min-width--0">
-	<PageHeader title={t.title} subtitle={t.subtitle} icon={ClipboardPenLine} size="xl" />
-	<p class="ren-text--sm ren-text--muted ren-margin--none">
+	<Heading level={1} title={t.title} description={t.subtitle} icon={ClipboardPenLine} />
+	<p class="ren-text--sm ren-text--muted">
 		{t.notice}
 		<a href={sourceUrl('src/routes/[[lang=lang]]/forms/+page.svelte')} class="ren-text--primary">
 			{t.source}
 		</a>.
 	</p>
 
-	<Card spaced>
+	<Card>
 		{#snippet header()}
-			<Title title={t.cardTitle} subtitle={t.cardSubtitle} level={2} size="md" />
+			<Heading title={t.cardTitle} description={t.cardSubtitle} level={2} size="md" />
 		{/snippet}
 		<form bind:this={form} class="ren-stack ren-stack--lg" novalidate onsubmit={submit}>
 			<Fieldset legend={t.identity}>

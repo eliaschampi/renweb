@@ -129,7 +129,10 @@ export default {
 			name: 'format',
 			type: 'Intl.DateTimeFormatOptions',
 			default: "{ dateStyle: 'medium' }",
-			text: { en: 'How the field shows the date.', es: 'Cómo muestra la fecha el campo.' }
+			text: {
+				en: 'How the field shows the date, in the locale. With type month it defaults to a long month and the year.',
+				es: 'Cómo muestra la fecha el campo, según el idioma. Con type month usa por defecto el mes largo y el año.'
+			}
 		},
 		{ name: 'label', type: 'string', text: { en: 'Visible label.', es: 'Etiqueta visible.' } },
 		{
@@ -168,7 +171,7 @@ export default {
 		{
 			name: 'clearable',
 			type: 'boolean',
-			default: 'true',
+			default: 'true, unless required',
 			text: {
 				en: 'Shows a clear button while a date is set.',
 				es: 'Muestra un botón para borrar mientras hay una fecha.'

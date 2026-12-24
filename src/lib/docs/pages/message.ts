@@ -2,6 +2,24 @@ import type { MessageProps, MessageListProps } from '@renui/svelte';
 import type { Doc, DocProp } from '../types';
 const LIST_PROPS: DocProp<MessageListProps>[] = [
 	{
+		name: 'aria-label',
+		type: 'string',
+		default: 'locale',
+		text: {
+			en: 'Accessible name of the scroll region.',
+			es: 'Nombre accesible de la región con scroll.'
+		}
+	},
+	{
+		name: 'busy',
+		type: 'boolean',
+		default: 'false',
+		text: {
+			en: 'A reply is still streaming; assistive tech waits for the finished row.',
+			es: 'Una respuesta aún se está transmitiendo; la tecnología de asistencia espera la fila terminada.'
+		}
+	},
+	{
 		name: 'loading',
 		type: 'boolean',
 		default: 'false',
@@ -48,12 +66,14 @@ export default {
 		{
 			name: 'variant',
 			type: "'soft' | 'filled' | 'outline' | 'ghost'",
+			default: 'soft at start, filled at end',
 			text: { en: 'Bubble style.', es: 'Estilo de la burbuja.' }
 		},
 		{
 			name: 'color',
 			type: "'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info'",
-			text: { en: 'Semantic color.', es: 'Color semántico.' }
+			default: 'neutral at start, primary at end',
+			text: { en: 'Bubble accent.', es: 'Acento de la burbuja.' }
 		},
 		{ name: 'name', type: 'string', text: { en: 'Author.', es: 'Autor.' } },
 		{ name: 'time', type: 'string', text: { en: 'Time label.', es: 'Etiqueta de hora.' } },
@@ -72,7 +92,16 @@ export default {
 			name: 'footer',
 			type: 'Snippet',
 			text: { en: 'Content under the bubble.', es: 'Contenido bajo la burbuja.' }
+		},
+		{
+			name: 'children',
+			type: 'Snippet',
+			text: { en: 'Bubble content.', es: 'Contenido de la burbuja.' }
 		}
 	],
+	propsNote: {
+		en: 'Message also accepts class; MessageList also accepts class and children.',
+		es: 'Message también acepta class; MessageList también acepta class y children.'
+	},
 	moreProps: [{ title: 'MessageList', props: LIST_PROPS }]
 } satisfies Doc<MessageProps>;

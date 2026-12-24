@@ -5,12 +5,12 @@
 <List>
 	<ListItem title="Order 1024" description="Ana Torres">
 		{#snippet trailing()}
-			<Chip color="success" size="sm">Paid</Chip>
+			<Chip color="success">Paid</Chip>
 		{/snippet}
 	</ListItem>
 	<ListItem title="Order 1025" description="Bruno Díaz">
 		{#snippet trailing()}
-			<Chip color="warning" size="sm">Pending</Chip>
+			<Chip color="warning">Pending</Chip>
 		{/snippet}
 	</ListItem>
 </List>

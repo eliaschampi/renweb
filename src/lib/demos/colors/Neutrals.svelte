@@ -14,11 +14,8 @@
 		</div>
 	</div>
 	<div class="ren-stack ren-stack--xs">
-		<div class="ren-bg--surface ren-border--light ren-padding--xs">
+		<div class="ren-bg--surface ren-padding--xs">
 			<code class="ren-text--xs">ren-bg--surface</code>
-		</div>
-		<div class="ren-bg--control ren-border--light ren-padding--xs">
-			<code class="ren-text--xs">ren-bg--control</code>
 		</div>
 		<div class="ren-bg--primary ren-padding--xs">
 			<code class="ren-text--xs">ren-bg--primary</code>

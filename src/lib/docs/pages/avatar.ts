@@ -8,8 +8,8 @@ export default {
 		es: ['Mostrar a quién pertenece un registro', 'Menús de cuenta y listas de mensajes']
 	},
 	avoid: {
-		en: ['Pictures of things: use Image', 'An icon in a soft tile: use IconBadge'],
-		es: ['Imágenes de cosas: usa Image', 'Un icono en un fondo suave: usa IconBadge']
+		en: ['Pictures of things: use Image', 'An icon in a soft tile: use IconTile'],
+		es: ['Imágenes de cosas: usa Image', 'Un icono en un fondo suave: usa IconTile']
 	},
 	sections: [
 		{
@@ -67,5 +67,9 @@ export default {
 			default: "'md'",
 			text: { en: 'Size.', es: 'Tamaño.' }
 		}
-	]
+	],
+	propsNote: {
+		en: 'Also accepts class and children for fallback content instead of initials.',
+		es: 'También acepta class y children para contenido de respaldo en lugar de iniciales.'
+	}
 } satisfies Doc<AvatarProps>;

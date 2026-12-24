@@ -1,20 +1,23 @@
 <script lang="ts">
-	import { Button, Input, PageSidebar } from '@renui/svelte';
+	import { Button, Fieldset, Input, PageSidebar, Select } from '@renui/svelte';
 
 	let filtersOpen = $state(false);
+	let query = $state('');
+	let status = $state<string | null>(null);
+
+	const STATUS = [
+		{ value: 'paid', label: 'Paid' },
+		{ value: 'pending', label: 'Pending' }
+	];
 </script>
 
-<div class="ren-layout--two-columns ren-page-sidebar-layout">
-	<PageSidebar bind:mobileOpen={filtersOpen} mobileTitle="Filters">
-		{#snippet sidebar()}
-			<div class="ren-page-sidebar__section ren-stack ren-stack--sm">
-				<Input label="Search" placeholder="Search customers" />
-				<Button variant="border">Apply filters</Button>
-			</div>
-		{/snippet}
-	</PageSidebar>
+<PageSidebar bind:open={filtersOpen} title="Filters">
+	{#snippet sidebar()}
+		<Fieldset legend="Status">
+			<Select label="Status" bind:value={status} options={STATUS} />
+			<Button variant="border" onclick={() => (filtersOpen = false)}>Apply filters</Button>
+		</Fieldset>
+	{/snippet}
 
-	<section class="ren-layout--content-right">
-		<Button variant="border" onclick={() => (filtersOpen = true)}>Filters</Button>
-	</section>
-</div>
+	<Input label="Search customers" placeholder="Search customers" bind:value={query} />
+</PageSidebar>

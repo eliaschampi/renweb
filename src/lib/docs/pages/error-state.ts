@@ -41,5 +41,9 @@ export default {
 			default: "'/'",
 			text: { en: 'Link back home.', es: 'Enlace de vuelta al inicio.' }
 		}
-	]
+	],
+	propsNote: {
+		en: 'Also accepts class.',
+		es: 'También acepta class.'
+	}
 } satisfies Doc<ErrorStateProps>;

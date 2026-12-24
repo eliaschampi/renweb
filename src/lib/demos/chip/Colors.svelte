@@ -3,10 +3,10 @@
 </script>
 
 <div class="ren-flex ren-flex--wrap ren-flex--gap-xs">
-	<Chip color="primary">New</Chip>
-	<Chip color="secondary">Featured</Chip>
-	<Chip color="success">Active</Chip>
-	<Chip color="warning">Pending</Chip>
-	<Chip color="danger">Overdue</Chip>
-	<Chip color="info">Draft</Chip>
+	<Chip size="md" color="primary">New</Chip>
+	<Chip size="md" color="secondary">Featured</Chip>
+	<Chip size="md" color="success">Active</Chip>
+	<Chip size="md" color="warning">Pending</Chip>
+	<Chip size="md" color="danger">Overdue</Chip>
+	<Chip size="md" color="info">Draft</Chip>
 </div>

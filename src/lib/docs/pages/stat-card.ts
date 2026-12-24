@@ -8,16 +8,16 @@ export default {
 		es: ['Los números clave de un dashboard']
 	},
 	avoid: {
-		en: ['Details of one record: use InfoItem', 'Trends over time: use a chart'],
-		es: ['Detalles de un registro: usa InfoItem', 'Tendencias en el tiempo: usa un gráfico']
+		en: ['Details of one record: use Facts', 'Trends over time: use a chart'],
+		es: ['Detalles de un registro: usa Facts', 'Tendencias en el tiempo: usa un gráfico']
 	},
 	sections: [
 		{
 			id: 'basic',
 			title: { en: 'Numbers at a glance', es: 'Números de un vistazo' },
 			text: {
-				en: 'Put them in a ren-grid--cards. With href, the whole card becomes a link to the detail.',
-				es: 'Ponlas en un ren-grid--cards. Con href, toda la tarjeta se convierte en un enlace al detalle.'
+				en: 'Put them in a ren-grid--cards. description adds context under the number, and with href the whole card becomes a link to the detail.',
+				es: 'Ponlas en un ren-grid--cards. description añade contexto bajo el número y, con href, toda la tarjeta se convierte en un enlace al detalle.'
 			},
 			demo: 'Basic'
 		}
@@ -34,23 +34,18 @@ export default {
 			name: 'color',
 			type: "'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info'",
 			default: "'primary'",
-			text: { en: 'Semantic color.', es: 'Color semántico.' }
+			text: { en: 'Tone of the icon.', es: 'Tono del icono.' }
 		},
 		{
-			name: 'subtitle',
+			name: 'description',
 			type: 'string',
-			default: "''",
-			text: { en: 'Extra context.', es: 'Contexto adicional.' }
+			text: { en: 'What puts the number in context.', es: 'Lo que sitúa el número en contexto.' }
 		},
 		{
 			name: 'href',
 			type: 'string',
 			text: { en: 'Makes the card a link.', es: 'Convierte la tarjeta en enlace.' }
 		},
-		{
-			name: 'hoverable',
-			type: 'boolean',
-			text: { en: 'Adds a hover effect.', es: 'Añade un efecto al señalar.' }
-		}
+		{ name: 'class', type: 'string', text: { en: 'Extra class.', es: 'Clase adicional.' } }
 	]
 } satisfies Doc<StatCardProps>;

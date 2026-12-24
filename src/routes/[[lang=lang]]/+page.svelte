@@ -3,17 +3,7 @@
 	import Feather from '@lucide/svelte/icons/feather';
 	import Languages from '@lucide/svelte/icons/languages';
 	import Layers from '@lucide/svelte/icons/layers';
-	import {
-		Button,
-		Card,
-		Chip,
-		Collapse,
-		DashboardSection,
-		PageHeader,
-		QuickAccessCard,
-		Title,
-		type RenColor
-	} from '@renui/svelte';
+	import { Button, Card, Chip, Collapse, Heading, type RenColor } from '@renui/svelte';
 	import CodeBlock from '$lib/CodeBlock.svelte';
 	import InstallCommand from '$lib/InstallCommand.svelte';
 	import { currentLang, link } from '$lib/i18n';
@@ -40,7 +30,7 @@
 		en: {
 			subtitle: 'Lightweight, accessible Svelte 5 components, in English and Spanish.',
 			heroTitle: 'From idea to interface',
-			hero: 'Meet Lumen: crisp surfaces, quiet depth and consistent semantic color. Forms, tables, navigation and dialogs share one lightweight visual system in your Svelte app.',
+			hero: 'RenUI brings crisp surfaces, quiet depth and consistent semantic color to your Svelte app. Forms, tables, navigation and dialogs share one lightweight design system, in English and Spanish.',
 			start: 'Get started',
 			npm: 'View on npm',
 			showCode: 'See the code of this example',
@@ -70,7 +60,7 @@
 		es: {
 			subtitle: 'Componentes Svelte 5 ligeros y accesibles, en inglés y español.',
 			heroTitle: 'De la idea a la interfaz',
-			hero: 'Conoce Lumen: superficies limpias, profundidad sutil y color semántico consistente. Formularios, tablas, navegación y diálogos comparten un sistema visual ligero en tu aplicación Svelte.',
+			hero: 'RenUI aporta superficies limpias, profundidad sutil y color semántico consistente a tu aplicación Svelte. Formularios, tablas, navegación y diálogos comparten un sistema de diseño ligero, en inglés y español.',
 			start: 'Empezar con RenUI',
 			npm: 'Ver en npm',
 			showCode: 'Ver el código de este ejemplo',
@@ -104,19 +94,19 @@
 </script>
 
 <div class="ren-stack ren-stack--xl ren-min-width--0">
-	<PageHeader title="RenUI" subtitle={t.subtitle} size="xl">
+	<Heading level={1} title="RenUI" description={t.subtitle}>
 		{#snippet actions()}
-			<Chip color="primary">v{renVersion}</Chip>
+			<Chip size="md" color="primary">v{renVersion}</Chip>
 		{/snippet}
-	</PageHeader>
+	</Heading>
 
 	<div class="ren-grid ren-grid--columns-2 ren-grid--gap-lg">
-		<Card spaced>
+		<Card>
 			{#snippet header()}
-				<Title title={t.heroTitle} level={2} size="lg" />
+				<Heading title={t.heroTitle} level={2} size="lg" />
 			{/snippet}
 			<div class="ren-stack ren-stack--lg ren-min-width--0">
-				<p class="ren-margin--none">{t.hero}</p>
+				<p>{t.hero}</p>
 				<InstallCommand />
 				<div class="ren-flex ren-flex--wrap ren-flex--gap-sm">
 					<Button variant="filled" href={link('/getting-started')} icon={ArrowRight} iconAfter>
@@ -136,16 +126,16 @@
 	</div>
 
 	<section class="ren-stack ren-stack--md" aria-labelledby="explore-title">
-		<Title
+		<Heading
 			id="explore-title"
 			title={t.exploreTitle}
-			subtitle={t.exploreSubtitle}
+			description={t.exploreSubtitle}
 			level={2}
 			size="lg"
 		/>
 		<div class="ren-grid ren-grid--cards ren-grid--gap-md">
 			{#each destinations as item, index (item.path)}
-				<QuickAccessCard
+				<Card
 					href={link(item.path)}
 					title={item.label[lang]}
 					description={item.description[lang]}
@@ -157,18 +147,18 @@
 	</section>
 
 	<section class="ren-stack ren-stack--md" aria-labelledby="highlights-title">
-		<Title
+		<Heading
 			id="highlights-title"
 			title={t.highlightsTitle}
-			subtitle={t.highlightsSubtitle}
+			description={t.highlightsSubtitle}
 			level={2}
 			size="lg"
 		/>
 		<div class="ren-grid ren-grid--columns-3 ren-grid--gap-md">
 			{#each t.highlights as item, index (item.title)}
-				<DashboardSection title={item.title} icon={ICONS[index]}>
-					<p class="ren-text--sm ren-text--muted ren-margin--none">{item.text}</p>
-				</DashboardSection>
+				<Card title={item.title} icon={ICONS[index]}>
+					<p class="ren-text--sm ren-text--muted">{item.text}</p>
+				</Card>
 			{/each}
 		</div>
 		<div class="ren-flex ren-flex--wrap ren-flex--gap-sm">

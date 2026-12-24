@@ -57,8 +57,10 @@ export default {
 		{
 			name: 'color',
 			type: "'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info'",
-			default: "'primary'",
-			text: { en: 'Accent.', es: 'Acento.' }
+			text: {
+				en: 'Tints the bubble; neutral without one.',
+				es: 'Tiñe la burbuja; neutra si se omite.'
+			}
 		},
 		{
 			name: 'delay',
@@ -70,6 +72,15 @@ export default {
 			name: 'content',
 			type: 'Snippet',
 			text: { en: 'Rich content, replacing text.', es: 'Contenido enriquecido, en lugar de text.' }
+		},
+		{
+			name: 'children',
+			type: 'Snippet',
+			text: { en: 'The element it describes.', es: 'El elemento que describe.' }
 		}
-	]
+	],
+	propsNote: {
+		en: 'Also accepts class.',
+		es: 'También acepta class.'
+	}
 } satisfies Doc<TooltipProps>;
