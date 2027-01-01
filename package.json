@@ -11,16 +11,16 @@
 		"url": "git+https://github.com/eliaschampi/renweb.git"
 	},
 	"engines": {
-		"node": ">=22.12.0"
+		"bun": ">=1.5.0"
 	},
-	"packageManager": "pnpm@10.33.2",
+	"packageManager": "bun@1.5.0",
 	"scripts": {
 		"dev": "vite dev --port 5174 --strictPort",
 		"build": "vite build",
 		"preview": "vite preview",
-		"check": "node scripts/translate-demos.mjs && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
-		"lint": "prettier --check .",
-		"format": "prettier --write ."
+		"check": "bun scripts/translate-demos.mjs && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"lint": "bun lint --max-warnings=0 && bun fmt --check",
+		"format": "bun fmt"
 	},
 	"dependencies": {
 		"@lucide/svelte": "^1.59.0",
@@ -30,9 +30,7 @@
 		"@sveltejs/adapter-static": "^3.0.10",
 		"@sveltejs/kit": "^2.55.0",
 		"@sveltejs/vite-plugin-svelte": "^7.0.0",
-		"@types/node": "^22.20.5",
-		"prettier": "^3.8.1",
-		"prettier-plugin-svelte": "^3.5.1",
+		"@types/bun": "^1.5.0",
 		"svelte": "^5.56.4",
 		"svelte-check": "^4.4.6",
 		"typescript": "^5.9.3",

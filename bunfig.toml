@@ -1,0 +1,21 @@
+# A package sees only what it declares.
+[install]
+linker = "isolated"
+
+# Scripts run on Bun, also the tools whose first line asks for Node.
+[run]
+bun = true
+
+[fmt]
+useTabs = true
+singleQuote = true
+trailingComma = "none"
+printWidth = 100
+
+[lint]
+# Bun has two, and only this one reads the script of a `.svelte`.
+flavor = "oxlint"
+plugins = ["typescript", "oxc"]
+
+[lint.categories]
+correctness = "error"

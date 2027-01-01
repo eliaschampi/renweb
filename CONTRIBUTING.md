@@ -29,16 +29,16 @@ La estructura actual es suficiente para este sitio. Añade un archivo o abstracc
 ## Verifica tu cambio
 
 ```bash
-pnpm run format
-pnpm run lint
-pnpm run check
-PAGES_BASE_PATH=/renweb pnpm run build
+bun run format
+bun run lint
+bun run check
+PAGES_BASE_PATH=/renweb bun run build
 git diff --check
 ```
 
 Para cambios visuales, revisa escritorio y móvil, los temas claro y oscuro, navegación con teclado y rutas directas. Para overlays, comprueba apertura, Escape, foco y retorno al disparador. Para formularios y tablas, prueba validación, restablecimiento, búsqueda sin resultados y paginación.
 
-Si cambias código de ejemplo, verifica que compile y que represente la API instalada. Si actualizas RenUI, revisa sus [notas de migración](https://github.com/eliaschampi/renui/blob/main/docs/UPGRADE.md) y conserva `pnpm-lock.yaml` en el cambio.
+Si cambias código de ejemplo, verifica que compile y que represente la API instalada. Si actualizas RenUI, revisa sus [notas de migración](https://github.com/eliaschampi/renui/blob/main/docs/UPGRADE.md) y conserva `bun.lock` en el cambio.
 
 ## Envía un pull request
 

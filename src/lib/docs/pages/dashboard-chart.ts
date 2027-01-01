@@ -1,8 +1,4 @@
-import type {
-	DashboardChartProps,
-	DashboardBarChartProps,
-	DashboardDonutChartProps
-} from '@renui/svelte';
+import type { DashboardChartProps } from '@renui/svelte';
 import type { Doc } from '../types';
 
 export default {

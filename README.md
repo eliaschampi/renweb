@@ -7,7 +7,7 @@ RenUI es una biblioteca open source de componentes **Svelte 5**, contratos TypeS
 ## Usar RenUI en tu aplicación
 
 ```bash
-pnpm add @renui/svelte @lucide/svelte
+bun add @renui/svelte @lucide/svelte
 ```
 
 Importa los estilos una sola vez en la raíz de tu aplicación. Los iconos se pasan como componentes de `@lucide/svelte`.
@@ -47,53 +47,53 @@ Los datos son ficticios. Los formularios permanecen en el navegador; no hay cuen
 
 ## Desarrollar este sitio
 
-Requisitos: Node.js **22.12 o posterior** y **pnpm 10.33.2**, declarado en `packageManager`. CI usa Node.js 24.
+Requisitos: **Bun 1.5**, en la versión que declara `packageManager`. CI usa la misma.
 
 ```bash
 git clone https://github.com/eliaschampi/renweb.git renweb
 cd renweb
-pnpm install --frozen-lockfile
-pnpm run dev
+bun install --frozen-lockfile
+bun run dev
 ```
 
 El servidor abre en `http://localhost:5174`. Comandos disponibles:
 
-| Comando            | Resultado                                          |
-| ------------------ | -------------------------------------------------- |
-| `pnpm run dev`     | Desarrollo con recarga automática                  |
-| `pnpm run format`  | Formato del proyecto                               |
-| `pnpm run lint`    | Verificación de formato                            |
-| `pnpm run check`   | TypeScript, Svelte y diagnósticos de accesibilidad |
-| `pnpm run build`   | Sitio prerenderizado en `build/`                   |
-| `pnpm run preview` | Vista previa del build en `http://localhost:4173`  |
+| Comando           | Resultado                                          |
+| ----------------- | -------------------------------------------------- |
+| `bun run dev`     | Desarrollo con recarga automática                  |
+| `bun run format`  | Formato del proyecto                               |
+| `bun run lint`    | Lint y verificación de formato                     |
+| `bun run check`   | TypeScript, Svelte y diagnósticos de accesibilidad |
+| `bun run build`   | Sitio prerenderizado en `build/`                   |
+| `bun run preview` | Vista previa del build en `http://localhost:4173`  |
 
 ### Versión de la biblioteca
 
-`pnpm-lock.yaml` fija la versión instalada. El sitio lee su versión y requisito de Svelte desde el `package.json` de ese paquete al compilar; no mantiene una segunda versión manual en la interfaz.
+`bun.lock` fija la versión instalada. El sitio lee su versión y requisito de Svelte desde el `package.json` de ese paquete al compilar; no mantiene una segunda versión manual en la interfaz.
 
 ```bash
-pnpm list @renui/svelte
+bun pm ls | grep @renui/svelte
 # Después de revisar las notas de migración:
-pnpm update @renui/svelte --latest
-pnpm run lint
-pnpm run check
-pnpm run build
+bun update @renui/svelte --latest
+bun run lint
+bun run check
+bun run build
 ```
 
 Para revisar cambios de RenUI antes de publicar la siguiente versión, usa el checkout
 hermano de `renui` ya empaquetado:
 
 ```bash
-pnpm --dir ../renui run package
+bun run --cwd ../renui package
 ln -sfn ../../../renui node_modules/@renui/svelte
-pnpm run check
-PAGES_BASE_PATH=/renweb pnpm run build
-pnpm run dev
+bun run check
+PAGES_BASE_PATH=/renweb bun run build
+bun run dev
 ```
 
 El enlace es local: CI continúa usando la versión publicada del lockfile. Tras publicar
 una versión nueva de RenUI, actualiza el paquete y el lockfile antes de desplegar el
-sitio. Para volver a la dependencia publicada, ejecuta `pnpm install --frozen-lockfile`.
+sitio. Para volver a la dependencia publicada, ejecuta `bun install --frozen-lockfile`.
 
 `private: true` evita publicar el sitio como otro paquete npm. El código del sitio es público y tiene licencia MIT; el paquete distribuido es `@renui/svelte`.
 
@@ -106,8 +106,8 @@ En **Settings → Pages**, selecciona **Source: GitHub Actions**. El workflow ob
 Para verificar localmente la ruta de producción:
 
 ```bash
-PAGES_BASE_PATH=/renweb pnpm run build
-PAGES_BASE_PATH=/renweb pnpm run preview
+PAGES_BASE_PATH=/renweb bun run build
+PAGES_BASE_PATH=/renweb bun run preview
 # Abrir http://localhost:4173/renweb/
 ```
 

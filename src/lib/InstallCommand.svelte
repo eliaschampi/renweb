@@ -7,6 +7,7 @@
 	const { packages = ['@renui/svelte'] }: { packages?: readonly string[] } = $props();
 
 	const MANAGERS = [
+		{ value: 'bun', label: 'Bun' },
 		{ value: 'pnpm', label: 'pnpm' },
 		{ value: 'npm', label: 'npm' },
 		{ value: 'yarn', label: 'Yarn' }
@@ -14,7 +15,7 @@
 
 	const ARIA = { en: 'Package manager', es: 'Gestor de paquetes' };
 
-	let manager = $state<string | number>('pnpm');
+	let manager = $state<string | number>('bun');
 	const command = $derived(
 		`${manager === 'npm' ? 'npm install' : `${manager} add`} ${packages.join(' ')}`
 	);
