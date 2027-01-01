@@ -6,7 +6,7 @@
       "name": "renweb",
       "dependencies": {
         "@lucide/svelte": "^1.59.0",
-        "@renui/svelte": "5.0.0",
+        "@renui/svelte": "5.0.1",
       },
       "devDependencies": {
         "@sveltejs/adapter-static": "^3.0.10",
@@ -37,7 +37,7 @@
 
     "@polka/url": ["@polka/url@1.0.0-next.29", "", {}, "sha512-wwQAWhWSuHaag8c4q/KN/vCoeOJYshAIvMQwD4GpSb3OiZklFfvAgmj0VCBBImRpuF/aFgIRzllXlVX93Jevww=="],
 
-    "@renui/svelte": ["@renui/svelte@5.0.0", "", { "dependencies": { "@lucide/svelte": "^1.11.0", "esm-env": "^1.2.2", "rolldown": "^1.2.5" }, "peerDependencies": { "svelte": "^5.57.0" } }, "sha512-vAA898R+Ud9sSzvCLFAd9mMAdU0o94g8Lk4COxuKdDH06wtyGpDYrjEKh78dlragfU/5x4rADixbA+xTAvDtEQ=="],
+    "@renui/svelte": ["@renui/svelte@5.0.1", "", { "dependencies": { "@lucide/svelte": "^1.11.0", "esm-env": "^1.2.2", "rolldown": "^1.2.5" }, "peerDependencies": { "svelte": "^5.57.0" } }, "sha512-LDtGtMFQcvv2xhoLhlvEm49zAJJSQKe62sTnMgG41jZQXAawiNnwrY/HHNy9GCaNxpVzXwQe1+OG4GTnM5PRCg=="],
 
     "@rolldown/binding-android-arm-eabi": ["@rolldown/binding-android-arm-eabi@1.2.13", "", { "os": "android", "cpu": "arm" }, "sha512-Vu/NICrgdRvUOeaJZIyB2FP63s6fO/4ud5l8dXmxDx9yDyn+mN0y+gsvsVviSli+T361Aqo0h46EuMoobrwawA=="],
 
