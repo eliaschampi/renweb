@@ -82,7 +82,7 @@
 		{/if}
 
 		{#each doc.sections as section, index (section.id)}
-			{@const Demo = demos[index]}
+			{const Demo = $derived(demos[index])}
 			<section id={section.id} class="ren-stack ren-stack--md ren-min-width--0">
 				<div class="ren-stack ren-stack--xs">
 					<Heading title={section.title} level={2} size="md" />

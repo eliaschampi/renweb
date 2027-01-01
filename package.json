@@ -24,16 +24,16 @@
 	},
 	"dependencies": {
 		"@lucide/svelte": "^1.59.0",
-		"@renui/svelte": "4.0.0"
+		"@renui/svelte": "5.0.0"
 	},
 	"devDependencies": {
 		"@sveltejs/adapter-static": "^3.0.10",
-		"@sveltejs/kit": "^2.55.0",
-		"@sveltejs/vite-plugin-svelte": "^7.0.0",
+		"@sveltejs/kit": "^2.70.3",
+		"@sveltejs/vite-plugin-svelte": "^7.3.0",
 		"@types/bun": "^1.5.0",
-		"svelte": "^5.56.4",
-		"svelte-check": "^4.4.6",
+		"svelte": "5.64.0",
+		"svelte-check": "^4.7.6",
 		"typescript": "^5.9.3",
-		"vite": "^8.0.0"
+		"vite": "^8.2.2"
 	}
 }

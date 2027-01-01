@@ -42,9 +42,14 @@
 			schemeLabel: 'Appearance control',
 			schemeNote: 'Place the script and controller once, at the root. Try it in',
 			schemeLink: 'Appearance',
-			upgradeTitle: 'Moving from 2.x to 3.1?',
+			bunTitle: 'Optional: pages without a framework',
+			bunIntro:
+				'@renui/svelte/bun draws the same components with Bun.serve: a page sends one stylesheet and no script, except for what you mark as an island. It suits a shop, an article or a landing page; an application stays in SvelteKit.',
+			bunNote: 'How to write one is in',
+			bunLink: 'Pages on Bun',
+			upgradeTitle: 'Moving up to version 5?',
 			upgradeIntro:
-				'Version 3 renames components so names say what they are, moves overlays to the top layer and leaves one recipe per role. Run the codemod, follow the recipes for what it lists, then check your app in light and dark.',
+				'From 4.x your components stay as they are. Your own CSS always wins over theirs now, also a rule on a bare element such as a or button, so look for those first. From 2.x, run the codemod and follow what it lists. Then check your app in light and dark.',
 			upgradeNote: 'Details are in the',
 			upgradeLink: 'upgrade guide',
 			issueNote: 'Found a problem?',
@@ -83,9 +88,14 @@
 			schemeLabel: 'Control de apariencia',
 			schemeNote: 'Coloca el script y el controlador una sola vez, en la raíz. Pruébalo en',
 			schemeLink: 'Apariencia',
-			upgradeTitle: '¿Pasas de 2.x a 3.1?',
+			bunTitle: 'Opcional: páginas sin framework',
+			bunIntro:
+				'@renui/svelte/bun dibuja los mismos componentes con Bun.serve: una página envía una hoja de estilos y ningún script, salvo lo que marques como isla. Va bien para una tienda, un artículo o una página de presentación; una aplicación se queda en SvelteKit.',
+			bunNote: 'Cómo escribir una está en',
+			bunLink: 'Páginas con Bun',
+			upgradeTitle: '¿Subes a la versión 5?',
 			upgradeIntro:
-				'La versión 3 renombra los componentes para que su nombre diga qué son, mueve las capas superpuestas a la capa superior y deja una sola receta por rol. Ejecuta el codemod, sigue las recetas de lo que liste y revisa tu aplicación en claro y oscuro.',
+				'Desde la 4.x tus componentes quedan como están. Tu CSS ahora siempre gana al suyo, también una regla sobre un elemento suelto como a o button, así que búscalas primero. Desde la 2.x, ejecuta el codemod y sigue lo que liste. Después revisa tu aplicación en claro y oscuro.',
 			upgradeNote: 'Más detalles en la',
 			upgradeLink: 'guía de migración',
 			issueNote: '¿Encontraste un problema?',
@@ -162,6 +172,17 @@
 			<p class="ren-text--sm ren-text--muted">
 				{t.schemeNote}
 				<a href={link('/settings')} class="ren-text--primary">{t.schemeLink}</a>.
+			</p>
+		</div>
+	</Card>
+
+	<Card>
+		{#snippet header()}<Heading title={t.bunTitle} level={2} size="lg" />{/snippet}
+		<div class="ren-stack ren-stack--md ren-min-width--0">
+			<p>{t.bunIntro}</p>
+			<p class="ren-text--sm ren-text--muted">
+				{t.bunNote}
+				<a href={`${docsUrl}/BUN.md`} class="ren-text--primary">{t.bunLink}</a>.
 			</p>
 		</div>
 	</Card>
