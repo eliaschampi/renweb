@@ -27,6 +27,7 @@ export default {
 			'Elegir de una lista: usa Select'
 		]
 	},
+	play: ['color', 'size', 'clearable', 'required', 'disabled', 'error'],
 	sections: [
 		{
 			id: 'basic',

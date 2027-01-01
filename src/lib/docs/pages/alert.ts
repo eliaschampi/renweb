@@ -27,6 +27,7 @@ export default {
 			'Un estado breve dentro de una fila: usa Chip'
 		]
 	},
+	play: ['color', 'icon', 'closable'],
 	sections: [
 		{
 			id: 'colors',

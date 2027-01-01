@@ -27,6 +27,7 @@ export default {
 			'Una tabla vacía: usa primero su prop noDataText'
 		]
 	},
+	play: ['color'],
 	sections: [
 		{
 			id: 'basic',

@@ -88,7 +88,17 @@ export default {
 				es: 'Workspace ocupa toda la ventana, así que dale una ruta sin AppShell. Lo que no es un panel es el lienzo. Un panel se ajusta desde su borde con el puntero o las flechas, y una doble pulsación le devuelve su tamaño habitual. En un móvil los paneles son hojas, una cada vez.'
 			},
 			demo: 'Editor',
-			preview: false
+			frame: true
+		},
+		{
+			id: 'bleed',
+			title: { en: 'The stage to the edges', es: 'El lienzo hasta los bordes' },
+			text: {
+				en: 'With bleed the stage runs under the panels, for a map, a video or a photo. A bottom panel holds what goes along time; min and max say how far its edge can be dragged.',
+				es: 'Con bleed el lienzo pasa bajo los paneles, para un mapa, un vídeo o una foto. Un panel inferior guarda lo que va a lo largo del tiempo; min y max dicen hasta dónde se arrastra su borde.'
+			},
+			demo: 'Bleed',
+			frame: true
 		}
 	],
 	props: [

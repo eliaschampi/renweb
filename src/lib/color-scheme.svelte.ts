@@ -2,14 +2,12 @@ import Monitor from '@lucide/svelte/icons/monitor';
 import Moon from '@lucide/svelte/icons/moon';
 import Sun from '@lucide/svelte/icons/sun';
 import type { IconComponent } from '@renui/svelte';
-import type { Text } from '$lib/i18n';
 import {
 	createColorScheme,
-	parseColorSchemePreference,
 	type ColorSchemeOptions,
-	type ColorSchemePreference,
-	type ResolvedColorScheme
+	type ColorSchemePreference
 } from '@renui/svelte/color-scheme';
+import type { Text } from '$lib/i18n';
 
 /** Un único objeto para el script previo al pintado y el controlador (GUIDE §3). */
 export const colorSchemeOptions = {
@@ -28,18 +26,3 @@ export const themeChoices: readonly {
 	{ value: 'light', label: { en: 'Light', es: 'Claro' }, icon: Sun },
 	{ value: 'dark', label: { en: 'Dark', es: 'Oscuro' }, icon: Moon }
 ];
-
-const RESOLVED_LABELS: Record<ResolvedColorScheme, Text> = {
-	light: themeChoices[1].label,
-	dark: themeChoices[2].label
-};
-
-export function resolvedThemeLabel(value: ResolvedColorScheme): Text {
-	return RESOLVED_LABELS[value];
-}
-
-/** Adaptador para `SegmentedControl.onchange`, que entrega `string | number`. */
-export function setThemePreference(value: string | number): void {
-	const preference = parseColorSchemePreference(String(value));
-	if (preference) colorScheme.setPreference(preference);
-}

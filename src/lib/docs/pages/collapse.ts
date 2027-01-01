@@ -11,6 +11,7 @@ export default {
 		en: ['Content people must always see', 'Switching between sections: use Tabs'],
 		es: ['Contenido que siempre debe verse', 'Cambiar entre secciones: usa Tabs']
 	},
+	play: ['color', 'size', 'open', 'disabled'],
 	sections: [
 		{
 			id: 'basic',
@@ -20,6 +21,15 @@ export default {
 				es: 'Un elemento details nativo se abre antes de la hidratación y funciona con el teclado. Usa open para empezar expandido; los paneles que comparten name se cierran entre sí.'
 			},
 			demo: 'Basic'
+		},
+		{
+			id: 'accordion',
+			title: { en: 'One open at a time', es: 'Uno abierto a la vez' },
+			text: {
+				en: 'Give the same name to several and the browser closes one when another opens. It works with no state of yours.',
+				es: 'Da el mismo name a varios y el navegador cierra uno cuando otro se abre. Funciona sin estado tuyo.'
+			},
+			demo: 'Accordion'
 		}
 	],
 	props: [

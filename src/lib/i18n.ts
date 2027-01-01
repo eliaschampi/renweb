@@ -29,6 +29,7 @@ export function sitePath(): SitePath {
 	const params: Record<string, string | undefined> = page.params;
 	const path = (page.route.id ?? '/')
 		.replace('/[[lang=lang]]', '')
-		.replace(/\[(\w+)(?:=\w+)?\]/g, (_, name: string) => params[name] ?? '');
+		.replace(/\/\(\w+\)/g, '')
+		.replace(/\[(?:\.{3})?(\w+)(?:=\w+)?\]/g, (_, name: string) => params[name] ?? '');
 	return (path || '/') as SitePath;
 }

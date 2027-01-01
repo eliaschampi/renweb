@@ -23,6 +23,7 @@ export default {
 			'Un icono sobre una luz redonda: usa IconTile'
 		]
 	},
+	play: ['color', 'size'],
 	sections: [
 		{
 			id: 'basic',
@@ -45,7 +46,7 @@ export default {
 		},
 		{
 			name: 'size',
-			type: 'RenSize | string',
+			type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | string",
 			text: {
 				en: 'Scale value or CSS length. Fits the control that holds it, 18px on its own.',
 				es: 'Valor de la escala o longitud CSS. Se ajusta al control que lo contiene, 18px por sí solo.'
@@ -53,7 +54,7 @@ export default {
 		},
 		{
 			name: 'color',
-			type: "RenColor | 'muted' | 'inherit' | `var(--ren-${string})`",
+			type: "'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info' | 'muted' | 'inherit' | `var(--ren-${string})`",
 			default: "'inherit'",
 			text: { en: 'Semantic color.', es: 'Color semántico.' }
 		},

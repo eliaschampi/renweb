@@ -58,6 +58,7 @@ export default {
 			'Navegar por todo un sitio: usa AppShell'
 		]
 	},
+	play: ['placement', 'size', 'disabled'],
 	sections: [
 		{
 			id: 'basic',
@@ -105,7 +106,7 @@ export default {
 		},
 		{
 			name: 'placement',
-			type: 'FloatingPlacement',
+			type: "'bottom-start' | 'bottom' | 'bottom-end' | 'top-start' | 'top' | 'top-end' | 'left-start' | 'left' | 'left-end' | 'right-start' | 'right' | 'right-end'",
 			default: "'bottom-start'",
 			text: {
 				en: 'Preferred side; it flips when space runs out.',

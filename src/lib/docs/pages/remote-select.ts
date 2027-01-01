@@ -15,11 +15,10 @@ export default {
 			id: 'basic',
 			title: { en: 'Search on your server', es: 'Busca en tu servidor' },
 			text: {
-				en: 'It calls your endpoint as people type and shows the results. This site has no server, so this page shows only the code. For every field prop, see Select.',
-				es: 'Llama a tu endpoint mientras se escribe y muestra los resultados. Este sitio no tiene servidor, así que esta página muestra solo el código. Para las props del campo, consulta Select.'
+				en: 'It calls your endpoint as people type and shows the results. This site has no server, so here every search ends in the error message people would see. For every field prop, see Select.',
+				es: 'Llama a tu endpoint mientras se escribe y muestra los resultados. Este sitio no tiene servidor, así que aquí cada búsqueda termina en el mensaje de error que vería una persona. Para las props del campo, consulta Select.'
 			},
-			demo: 'Basic',
-			preview: false
+			demo: 'Basic'
 		}
 	]
 } satisfies Doc;

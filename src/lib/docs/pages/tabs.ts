@@ -23,6 +23,7 @@ export default {
 			'Moverse entre páginas: usa enlaces o el menú lateral'
 		]
 	},
+	play: ['color', 'orientation'],
 	sections: [
 		{
 			id: 'basic',

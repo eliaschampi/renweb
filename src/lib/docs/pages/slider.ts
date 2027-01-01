@@ -14,6 +14,7 @@ export default {
 			'Elegir entre opciones con nombre: usa SegmentedControl'
 		]
 	},
+	play: ['color', 'size', 'showValue', 'showTooltip', 'disabled'],
 	sections: [
 		{
 			id: 'basic',

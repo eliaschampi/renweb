@@ -11,6 +11,7 @@ export default {
 		en: ['Tables: use the pagination prop of Table', 'Short lists that fit on one page'],
 		es: ['Tablas: usa la prop pagination de Table', 'Listas cortas que caben en una página']
 	},
+	play: ['size', 'compact', 'disabled'],
 	sections: [
 		{
 			id: 'basic',

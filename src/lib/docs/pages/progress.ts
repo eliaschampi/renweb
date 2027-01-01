@@ -11,6 +11,7 @@ export default {
 		en: ['Brief waits: use Loading'],
 		es: ['Esperas breves: usa Loading']
 	},
+	play: ['color', 'size', 'showLabel', 'animated', 'indeterminate'],
 	sections: [
 		{
 			id: 'basic',

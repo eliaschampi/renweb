@@ -11,6 +11,7 @@ export default {
 		en: ['Space between items: use ren-stack', 'Rows of a list: List draws its own'],
 		es: ['Espacio entre elementos: usa ren-stack', 'Filas de una lista: List dibuja las suyas']
 	},
+	play: ['align', 'variant', 'spacing'],
 	sections: [
 		{
 			id: 'basic',

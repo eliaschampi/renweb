@@ -1,6 +1,7 @@
 import type { Doc } from '../types';
 
 export default {
+	bare: true,
 	use: {
 		en: [
 			'ren-stack: one thing under another, the most used class in real apps',
@@ -26,6 +27,20 @@ export default {
 		]
 	},
 	sections: [
+		{
+			id: 'frame',
+			title: { en: 'Choose the frame first', es: 'Elige primero el marco' },
+			text: {
+				en: 'AppShell for an app with pages, Workspace for a tool that edits, PageSidebar for filters beside a list. A public page or a sign-in needs none: a centered column is enough. Inside any of them, these classes set the distances.',
+				es: 'AppShell para una aplicación con páginas, Workspace para una herramienta de edición, PageSidebar para filtros junto a una lista. Una página pública o un acceso no necesitan ninguno: basta una columna centrada. Dentro de todos ellos, estas clases marcan las distancias.'
+			},
+			links: [
+				{ label: { en: 'AppShell', es: 'AppShell' }, href: '/components/app-shell' },
+				{ label: { en: 'Workspace', es: 'Workspace' }, href: '/components/workspace' },
+				{ label: { en: 'PageSidebar', es: 'PageSidebar' }, href: '/components/page-sidebar' },
+				{ label: { en: 'Sign-in screen', es: 'Pantalla de acceso' }, href: '/examples/sign-in' }
+			]
+		},
 		{
 			id: 'stack',
 			title: { en: 'Stack: one under another', es: 'Stack: una cosa bajo otra' },

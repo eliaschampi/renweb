@@ -11,6 +11,7 @@ export default {
 		en: ['A date inside a form field: use DatePicker'],
 		es: ['Una fecha dentro de un campo de formulario: usa DatePicker']
 	},
+	play: ['type', 'color', 'weekStart', 'range', 'disabled'],
 	sections: [
 		{
 			id: 'basic',
@@ -29,6 +30,15 @@ export default {
 				es: 'Con range, el primer clic fija un extremo y la banda sigue al puntero o al teclado hasta el segundo clic. Dale un aria-label a la cuadrícula cuando ningún título la nombre.'
 			},
 			demo: 'Range'
+		},
+		{
+			id: 'limits',
+			title: { en: 'Days that cannot be chosen', es: 'Días que no se pueden elegir' },
+			text: {
+				en: 'min and max close both ends, and isDateDisabled decides day by day. weekStart is 1 for a week that begins on Monday.',
+				es: 'min y max cierran los extremos, e isDateDisabled decide día a día. weekStart es 1 para una semana que empieza en lunes.'
+			},
+			demo: 'Limits'
 		}
 	],
 	props: [
@@ -100,7 +110,7 @@ export default {
 		},
 		{
 			name: 'color',
-			type: 'RenColor',
+			type: "'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info'",
 			default: "'primary'",
 			text: { en: 'Accent of the selection and today.', es: 'Acento de la selección y de hoy.' }
 		},

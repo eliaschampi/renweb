@@ -1,0 +1,23 @@
+:root,
+[data-theme] {
+	--ren-ambient:
+		radial-gradient(
+			115% 125% at 0% 0%,
+			oklch(from var(--ren-brand-primary) var(--ren-ambient-lc) h),
+			transparent
+		),
+		radial-gradient(
+			115% 125% at 100% 100%,
+			oklch(from var(--ren-brand-primary) var(--ren-ambient-lc) calc(h - 12)),
+			transparent
+		);
+}
+
+:root,
+[data-theme='light'] {
+	--ren-ambient-lc: 93% min(c * 0.22, 0.034);
+}
+
+[data-theme='dark'] {
+	--ren-ambient-lc: 30% min(c * 0.5, 0.09);
+}

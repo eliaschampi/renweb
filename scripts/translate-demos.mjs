@@ -14,11 +14,11 @@ const source = join(root, 'src/lib/demos');
 const output = join(root, 'src/lib/demos-es');
 
 const VISIBLE_PROP =
-	/\b(?:label|title|subtitle|description|placeholder|searchPlaceholder|noDataText|noResultsText|legend|hint|error|text|message|aria-label)(?:=|:\s*)(["'])((?:(?!\1).)+)\1/g;
+	/\b(?:label|title|subtitle|description|placeholder|searchPlaceholder|noDataText|noResultsText|legend|hint|error|text|message|aria-label|ariaLabel)(?:=|:\s*)(["'])((?:(?!\1).)+)\1/g;
 const STRING = /(["'`])((?:\\.|(?!\1).)*?)\1/g;
 /** El contenido de `<code>` es un identificador, no texto. */
 const TEXT_NODE = /(?<!<code[^>]*)>([^<>{}]*\p{L}[^<>{}]*)</gu;
-const COMMENT = /(?<=^\s*(?:\/\/|<!--) )(?!svelte-ignore)(.+?)(?= -->|$)/gm;
+const COMMENT = /(?<=^\s*(?:\/\/|<!--|\/\*\*?) )(?!svelte-ignore)(.+?)(?= -->| \*\/|$)/gm;
 
 /**
  * @param {string} file

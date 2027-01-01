@@ -10,13 +10,8 @@ export const packageUrl = 'https://www.npmjs.com/package/@renui/svelte';
 export const docsUrl = `${libraryUrl}/blob/main/docs`;
 export const siteUrl = __SITE_URL__;
 
-/** Copia integrada y formatos por idioma del sitio. */
+/** Formatos por idioma. Las demos escriben sus importes en dólares: los gráficos también. */
 export const siteLocales = {
 	en: { locale: 'en-US', currency: 'USD', timeZone: 'America/Lima' },
-	es: { locale: 'es-PE', currency: 'PEN', timeZone: 'America/Lima' }
+	es: { locale: 'es-PE', currency: 'USD', timeZone: 'America/Lima' }
 } as const satisfies Record<Lang, Omit<RenLocaleOptions, 'messages'>>;
-
-/** Enlace al código fuente de una ruta del sitio, para los avisos «Ver código». */
-export function sourceUrl(path: string): string {
-	return `${repositoryUrl}/blob/main/${encodeURI(path)}`;
-}

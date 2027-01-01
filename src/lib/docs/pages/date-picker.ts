@@ -20,6 +20,7 @@ export default {
 			'Escribir una fecha rápido, como una fecha de nacimiento: usa Input con type date'
 		]
 	},
+	play: ['type', 'color', 'size', 'range', 'clearable', 'required', 'disabled', 'error'],
 	sections: [
 		{
 			id: 'basic',
@@ -185,7 +186,7 @@ export default {
 		},
 		{
 			name: 'color',
-			type: 'RenColor',
+			type: "'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info'",
 			default: "'primary'",
 			text: { en: 'Accent of the selection.', es: 'Acento de la selección.' }
 		},

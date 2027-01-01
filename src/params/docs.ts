@@ -1,4 +1,5 @@
 import type { ParamMatcher } from '@sveltejs/kit';
+import { DOC_ITEMS } from '$lib/navigation';
 
-/** Secciones cuyas páginas se generan desde `src/lib/docs`. */
-export const match: ParamMatcher = (param) => param === 'components' || param === 'foundations';
+/** Rutas con datos en `src/lib/docs/pages`: el resto de direcciones no existe. */
+export const match: ParamMatcher = (param) => DOC_ITEMS.some(({ path }) => path === `/${param}`);

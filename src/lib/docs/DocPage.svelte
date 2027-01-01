@@ -3,148 +3,229 @@
 	import ArrowRight from '@lucide/svelte/icons/arrow-right';
 	import Check from '@lucide/svelte/icons/check';
 	import X from '@lucide/svelte/icons/x';
-	import { Button, Card, Icon, Heading } from '@renui/svelte';
-	import CodeBlock from '$lib/CodeBlock.svelte';
-	import { currentLang, link, sitePath } from '$lib/i18n';
-	import { NAV_ITEMS, navItemFor } from '$lib/navigation';
+	import { Button, Icon, type IconComponent } from '@renui/svelte';
 	import type { Component } from 'svelte';
+	import CodeBlock from '$lib/CodeBlock.svelte';
+	import { currentLang, link, type SitePath } from '$lib/i18n';
+	import { DOC_ITEMS, DOCS_MENU, EXAMPLES, slugOf } from '$lib/navigation';
+	import Demo from './Demo.svelte';
 	import PageIndex from './PageIndex.svelte';
-	import PropsList from './PropsList.svelte';
+	import Playground from './Playground.svelte';
+	import PropsTable from './PropsTable.svelte';
 	import type { DocView } from './types';
 
-	const { doc, demos }: { doc: DocView; demos: (Component | undefined)[] } = $props();
+	interface Props {
+		path: string;
+		doc: DocView;
+		demos: (Component | undefined)[];
+		playground?: Component<Record<string, unknown>>;
+	}
+
+	const { path, doc, demos, playground }: Props = $props();
 
 	const COPY = {
 		en: {
 			importLabel: 'Import',
+			play: 'Try its variants',
+			when: 'When to use it',
 			use: 'Use it for',
 			avoid: 'Use something else for',
-			props: 'Props',
-			next: 'Next'
+			screens: 'See it at work',
+			next: 'Previous and next page'
 		},
 		es: {
 			importLabel: 'Importar',
+			play: 'Prueba sus variantes',
+			when: 'Cuándo usarlo',
 			use: 'Úsalo para',
 			avoid: 'Usa otra cosa para',
-			props: 'Props',
-			next: 'Siguiente'
+			screens: 'Míralo en uso',
+			next: 'Página anterior y siguiente'
 		}
 	} as const;
 
 	const lang = $derived(currentLang());
 	const t = $derived(COPY[lang]);
-	const item = $derived(navItemFor(sitePath()));
-	const position = $derived(NAV_ITEMS.indexOf(item));
-	const previous = $derived(NAV_ITEMS[position - 1]);
-	const next = $derived(NAV_ITEMS[position + 1]);
+	const position = $derived(DOC_ITEMS.findIndex((item) => item.path === path));
+	const item = $derived(DOC_ITEMS[position]);
+	const group = $derived(DOCS_MENU.find(({ items }) => items.includes(item)));
+	const slug = $derived(slugOf(path));
+	const screens = $derived(EXAMPLES.filter(({ uses }) => uses.includes(slug)));
+	const choices = $derived(
+		doc.use && doc.avoid
+			? [
+					{ title: t.use, entries: doc.use, icon: Check as IconComponent },
+					{ title: t.avoid, entries: doc.avoid, icon: X as IconComponent }
+				]
+			: []
+	);
 	const index = $derived([
+		...(doc.play ? [{ id: 'play', title: t.play }] : []),
 		...doc.sections.map(({ id, title }) => ({ id, title })),
-		...(doc.props ? [{ id: 'props', title: t.props }] : [])
+		...(choices.length ? [{ id: 'when', title: t.when }] : []),
+		...(doc.props ? [{ id: 'props', title: 'Props' }] : [])
 	]);
+
+	const resolveLink = (href: string) => (href.startsWith('/') ? link(href as SitePath) : href);
 </script>
 
 <div class="doc">
-	<article class="ren-stack ren-stack--xl ren-min-width--0">
-		<Heading
-			level={1}
-			title={item.label[lang]}
-			description={item.description[lang]}
-			icon={item.icon}
-		/>
+	<article>
+		<header>
+			<p class="ren-text--sm ren-text--muted">{group?.label[lang]}</p>
+			<h1>{item.label[lang]}</h1>
+			<p class="lead">{item.description[lang]}</p>
+			{#if doc.importLine}
+				<CodeBlock code={doc.importLine} label={t.importLabel} />
+			{/if}
+		</header>
 
-		{#if doc.importLine}
-			<CodeBlock code={doc.importLine} label={t.importLabel} />
-		{/if}
-
-		{#if doc.use && doc.avoid}
-			<div class="ren-grid ren-grid--columns-2 ren-grid--gap-md">
-				<Card title={t.use}>
-					<div class="ren-stack ren-stack--xs" role="list">
-						{#each doc.use as entry (entry)}
-							<div class="ren-flex ren-flex--gap-xs" role="listitem">
-								<span class="ren-text--success"><Icon icon={Check} size="sm" /></span>
-								<span>{entry}</span>
-							</div>
-						{/each}
-					</div>
-				</Card>
-				<Card title={t.avoid}>
-					<div class="ren-stack ren-stack--xs" role="list">
-						{#each doc.avoid as entry (entry)}
-							<div class="ren-flex ren-flex--gap-xs" role="listitem">
-								<span class="ren-text--muted"><Icon icon={X} size="sm" /></span>
-								<span>{entry}</span>
-							</div>
-						{/each}
-					</div>
-				</Card>
-			</div>
+		{#if doc.play && playground}
+			<section id="play">
+				<h2>{t.play}</h2>
+				<Playground {...doc.play} demo={playground} bare={doc.bare} />
+			</section>
 		{/if}
 
 		{#each doc.sections as section, index (section.id)}
-			{const Demo = $derived(demos[index])}
-			<section id={section.id} class="ren-stack ren-stack--md ren-min-width--0">
-				<div class="ren-stack ren-stack--xs">
-					<Heading title={section.title} level={2} size="md" />
-					<p class="ren-text--muted">{section.text}</p>
-				</div>
-				{#if Demo}
-					<Card spaced={false}><Demo /></Card>
+			<section id={section.id}>
+				<h2>{section.title}</h2>
+				<p>{section.text}</p>
+				{#if section.links}
+					<p class="links">
+						{#each section.links as target (target.href)}
+							<a href={resolveLink(target.href)}>{target.label}</a>
+						{/each}
+					</p>
 				{/if}
-				{#if section.code}
-					<CodeBlock code={section.code} label={`${section.demo}.svelte`} />
-				{/if}
-				{#if section.snippet}
-					<CodeBlock code={section.snippet.code} label={section.snippet.label} />
+				{#if section.demo || section.snippet}
+					<Demo {slug} {section} demo={demos[index]} bare={doc.bare} />
 				{/if}
 			</section>
 		{/each}
 
-		{#if doc.props}
-			<section id="props" class="ren-stack ren-stack--md ren-min-width--0">
-				<div class="ren-stack ren-stack--xs">
-					<Heading title={t.props} level={2} size="md" />
-					{#if doc.propsNote}
-						<p class="ren-text--muted">{doc.propsNote}</p>
-					{/if}
+		{#if choices.length}
+			<section id="when">
+				<h2>{t.when}</h2>
+				<div class="ren-grid ren-grid--columns-2 ren-grid--gap-lg">
+					{#each choices as { title, entries, icon } (title)}
+						<div class="ren-stack ren-stack--xs">
+							<h3>{title}</h3>
+							<ul class="ren-stack ren-stack--xs">
+								{#each entries as entry (entry)}
+									<li class="ren-flex ren-flex--gap-xs">
+										<Icon {icon} size="sm" color={icon === Check ? 'success' : 'muted'} />
+										<span>{entry}</span>
+									</li>
+								{/each}
+							</ul>
+						</div>
+					{/each}
 				</div>
-				<PropsList props={doc.props} />
-				{#each doc.moreProps ?? [] as group (group.title)}
-					<Heading title={group.title} level={3} size="sm" />
-					<PropsList props={group.props} />
+				{#if screens.length}
+					<p class="links">
+						<span>{t.screens}:</span>
+						{#each screens as screen (screen.path)}
+							<a href={link(screen.path)}>{screen.label[lang]}</a>
+						{/each}
+					</p>
+				{/if}
+			</section>
+		{/if}
+
+		{#if doc.props}
+			<section id="props">
+				<h2>Props</h2>
+				{#if doc.propsNote}<p>{doc.propsNote}</p>{/if}
+				<PropsTable props={doc.props} label={item.label.en} />
+				{#each doc.moreProps ?? [] as more (more.title)}
+					<h3>{more.title}</h3>
+					<PropsTable props={more.props} label={more.title} />
 				{/each}
 			</section>
 		{/if}
 
-		<nav class="ren-flex ren-justify--between ren-flex--gap-sm" aria-label={t.next}>
-			{#if previous}
-				<Button variant="border" icon={ArrowLeft} href={link(previous.path)}>
-					{previous.label[lang]}
-				</Button>
-			{/if}
-			{#if next}
-				<Button variant="border" icon={ArrowRight} iconAfter href={link(next.path)}>
-					{next.label[lang]}
-				</Button>
-			{/if}
+		<nav class="ren-flex ren-flex--wrap ren-justify--between ren-flex--gap-sm" aria-label={t.next}>
+			{#each [-1, 1] as step (step)}
+				{const target = $derived(DOC_ITEMS[position + step])}
+				{#if target}
+					<Button
+						variant="ghost"
+						icon={step < 0 ? ArrowLeft : ArrowRight}
+						iconAfter={step > 0}
+						href={link(target.path)}
+					>
+						{target.label[lang]}
+					</Button>
+				{:else}
+					<span></span>
+				{/if}
+			{/each}
 		</nav>
 	</article>
 	<PageIndex entries={index} />
 </div>
 
 <style>
-	/* Inside a preview card a top-layer drawer would inherit the inset well tone
-	   and turn translucent; keep the drawer an opaque surface like on a page. */
-	.doc :global(.ren-page-sidebar__side:popover-open) {
-		--ren-surface-bg: var(--ren-color-surface);
+	article {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--ren-space-4xl);
+		max-inline-size: 60rem;
 	}
 
-	/* RenUI no ofrece una columna de índice: dos columnas solo cuando hay ancho para ambas. */
-	@media (min-width: 75rem) {
+	header,
+	section {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--ren-space-md);
+	}
+
+	header {
+		gap: var(--ren-space-sm);
+	}
+
+	h1 {
+		font-size: var(--ren-font-size-4xl);
+	}
+
+	h2 {
+		font-size: var(--ren-font-size-2xl);
+	}
+
+	p {
+		max-inline-size: 68ch;
+		font-size: var(--ren-font-size-lg);
+		line-height: var(--ren-line-height-relaxed);
+	}
+
+	section > h2 + p {
+		margin-block-start: calc(var(--ren-space-xs) * -1);
+		color: var(--ren-color-text-muted);
+	}
+
+	.lead {
+		margin-block-end: var(--ren-space-sm);
+		color: var(--ren-color-text-muted);
+		font-size: var(--ren-font-size-xl);
+	}
+
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--ren-space-2xs) var(--ren-space-md);
+	}
+
+	ul {
+		list-style: none;
+	}
+
+	@media (width > 80rem) {
 		.doc {
 			display: grid;
-			grid-template-columns: minmax(0, 1fr) 11rem;
-			gap: var(--ren-space-xl);
+			grid-template-columns: minmax(0, 60rem) 13rem;
+			justify-content: space-between;
+			gap: var(--ren-space-3xl);
 		}
 	}
 </style>

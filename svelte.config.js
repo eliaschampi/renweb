@@ -11,7 +11,8 @@ import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 const config = {
 	preprocess: vitePreprocess(),
 	kit: {
-		adapter: adapter(),
+		// GitHub Pages sirve este fichero para cualquier dirección que no existe.
+		adapter: adapter({ fallback: '404.html' }),
 		paths: {
 			base: process.env.PAGES_BASE_PATH ?? ''
 		}

@@ -27,6 +27,7 @@ export default {
 			'Acciones: usa Dropdown'
 		]
 	},
+	play: ['color', 'size', 'searchable', 'clearable', 'loading', 'required', 'disabled', 'error'],
 	sections: [
 		{
 			id: 'basic',

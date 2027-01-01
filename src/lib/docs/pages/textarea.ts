@@ -14,6 +14,7 @@ export default {
 			'Texto con formato: este campo guarda texto plano'
 		]
 	},
+	play: ['color', 'size', 'showCount', 'required', 'disabled', 'error'],
 	sections: [
 		{
 			id: 'basic',

@@ -2,4 +2,4 @@
 	import { ErrorState } from '@renui/svelte';
 </script>
 
-<ErrorState status={404} homeHref="#basic" />
+<ErrorState status={404} homeHref="#" />

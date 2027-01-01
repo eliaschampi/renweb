@@ -14,6 +14,7 @@ export default {
 		en: ['People: use Avatar', 'The image of a card: use the image prop of Card'],
 		es: ['Personas: usa Avatar', 'La imagen de una tarjeta: usa la prop image de Card']
 	},
+	play: ['fit', 'radius', 'zoom'],
 	sections: [
 		{
 			id: 'basic',
@@ -23,6 +24,15 @@ export default {
 				es: 'Ratio reserva el espacio, así la página no salta mientras carga la imagen. Escribe siempre un alt útil.'
 			},
 			demo: 'Basic'
+		},
+		{
+			id: 'error',
+			title: { en: 'When the photo does not arrive', es: 'Cuando la foto no llega' },
+			text: {
+				en: 'The space stays and says what is missing. Write errorLabel for the people who read it.',
+				es: 'El espacio se mantiene y dice qué falta. Escribe errorLabel para quien lo lee.'
+			},
+			demo: 'Error'
 		}
 	],
 	props: [

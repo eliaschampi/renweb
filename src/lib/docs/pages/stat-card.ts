@@ -3,6 +3,7 @@ import type { Doc } from '../types';
 
 export default {
 	importLine: `import { StatCard } from '@renui/svelte';`,
+	bare: true,
 	use: {
 		en: ['The key numbers of a dashboard'],
 		es: ['Los números clave de un dashboard']
@@ -11,6 +12,7 @@ export default {
 		en: ['Details of one record: use Facts', 'Trends over time: use a chart'],
 		es: ['Detalles de un registro: usa Facts', 'Tendencias en el tiempo: usa un gráfico']
 	},
+	play: ['color'],
 	sections: [
 		{
 			id: 'basic',

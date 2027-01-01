@@ -19,6 +19,7 @@ export default {
 			'Listas largas: usa Select'
 		]
 	},
+	play: ['color', 'size', 'orientation', 'fullWidth', 'clearable', 'disabled'],
 	sections: [
 		{
 			id: 'basic',

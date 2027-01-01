@@ -11,6 +11,7 @@ export default {
 		en: ['The actions of a page: use Heading with actions', 'Navigation: use AppShell or Tabs'],
 		es: ['Las acciones de una página: usa Heading con actions', 'Navegación: usa AppShell o Tabs']
 	},
+	play: ['orientation'],
 	sections: [
 		{
 			id: 'basic',

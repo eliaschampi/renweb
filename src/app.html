@@ -4,6 +4,12 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 		<link rel="icon" href="%sveltekit.assets%/favicon.svg" />
+		<script>
+			// Antes del primer pintado, también dentro de los marcos de vista previa.
+			try {
+				document.documentElement.dataset.brand = localStorage.getItem('renweb-brand') ?? 'lavender';
+			} catch {}
+		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">

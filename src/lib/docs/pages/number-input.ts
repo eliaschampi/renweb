@@ -17,6 +17,7 @@ export default {
 			'Rangos muy amplios: escribe en Input o usa Slider para un valor aproximado'
 		]
 	},
+	play: ['color', 'size', 'required', 'disabled', 'error'],
 	sections: [
 		{
 			id: 'basic',

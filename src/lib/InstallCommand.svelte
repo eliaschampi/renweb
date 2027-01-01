@@ -3,9 +3,6 @@
 	import CodeBlock from '$lib/CodeBlock.svelte';
 	import { currentLang } from '$lib/i18n';
 
-	/** Paquetes a instalar; Lucide es opcional, solo para importar iconos por componente. */
-	const { packages = ['@renui/svelte'] }: { packages?: readonly string[] } = $props();
-
 	const MANAGERS = [
 		{ value: 'bun', label: 'Bun' },
 		{ value: 'pnpm', label: 'pnpm' },
@@ -16,12 +13,17 @@
 	const ARIA = { en: 'Package manager', es: 'Gestor de paquetes' };
 
 	let manager = $state<string | number>('bun');
-	const command = $derived(
-		`${manager === 'npm' ? 'npm install' : `${manager} add`} ${packages.join(' ')}`
-	);
+	const command = $derived(`${manager === 'npm' ? 'npm install' : `${manager} add`} @renui/svelte`);
 </script>
 
-<div class="ren-stack ren-stack--sm ren-min-width--0">
-	<SegmentedControl bind:value={manager} options={MANAGERS} aria-label={ARIA[currentLang()]} />
+<div class="ren-stack ren-stack--xs ren-min-width--0">
+	<div class="ren-flex">
+		<SegmentedControl
+			size="sm"
+			bind:value={manager}
+			options={MANAGERS}
+			aria-label={ARIA[currentLang()]}
+		/>
+	</div>
 	<CodeBlock code={command} label="Terminal" />
 </div>

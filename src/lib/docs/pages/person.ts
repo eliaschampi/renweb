@@ -11,6 +11,7 @@ export default {
 		en: ['The avatar alone: use Avatar'],
 		es: ['Solo el avatar: usa Avatar']
 	},
+	play: ['color', 'size'],
 	sections: [
 		{
 			id: 'basic',

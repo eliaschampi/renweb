@@ -27,6 +27,7 @@ export default {
 			'Elegir entre pocas opciones: usa SegmentedControl'
 		]
 	},
+	play: ['variant', 'color', 'size', 'loading', 'disabled', 'pressed'],
 	sections: [
 		{
 			id: 'variants',

@@ -15,3 +15,10 @@ export const demoPath = (lang: Lang, name: string): string =>
 export async function loadDemo(lang: Lang, name: string): Promise<Component> {
 	return (await DEMOS[lang][demoPath(lang, name)]()).default;
 }
+
+/** `SignIn` → `sign-in`: el nombre de un fichero en una dirección. */
+const kebab = (name: string): string => name.replace(/(?<=[a-z])(?=[A-Z])/g, '-').toLowerCase();
+
+/** Dirección de una demo a ventana completa. */
+export const previewPath = (slug: string, demo: string): `/${string}` =>
+	`/preview/${slug}/${kebab(demo)}`;

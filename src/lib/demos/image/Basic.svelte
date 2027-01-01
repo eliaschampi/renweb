@@ -3,4 +3,4 @@
 	import { Image } from '@renui/svelte';
 </script>
 
-<Image src={asset('/favicon.svg')} alt="RenUI logo" ratio="16 / 9" fit="contain" radius="lg" />
+<Image src={asset('/demo/valley.svg')} alt="A valley at sunset" ratio="21 / 9" />

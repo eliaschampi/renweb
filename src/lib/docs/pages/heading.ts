@@ -3,6 +3,7 @@ import type { Doc } from '../types';
 
 export default {
 	importLine: `import { Heading } from '@renui/svelte';`,
+	bare: true,
 	use: {
 		en: ['The top of every screen', 'A section title with its main actions'],
 		es: [
@@ -20,6 +21,7 @@ export default {
 			'El título de una tarjeta: usa la prop title de Card'
 		]
 	},
+	play: ['size', 'color'],
 	sections: [
 		{
 			id: 'basic',

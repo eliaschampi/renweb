@@ -15,7 +15,7 @@ Sigue la instalación del [README](./README.md). Conserva SvelteKit, Svelte 5 ru
 
 - Todo texto visible existe en inglés y español: usa el tipo `Text` o un objeto `COPY` por idioma.
 - Usa `navigation.ts` para páginas y descripciones, `site.ts` para enlaces públicos y `link()` para rutas internas.
-- Escribe cada demo una vez, en inglés, en `src/lib/demos/`, y añade sus textos a `es.json`. El build falla si falta alguno. El texto mixto con `{expresiones}` debe ir en una cadena.
+- Escribe cada demo una vez, en inglés, en `src/lib/demos/`, y añade sus textos a `es.json`. El build falla si falta alguno. El texto mixto con `{expresiones}` debe ir en una cadena o en su propio elemento.
 - Usa antes componentes, utilidades y patrones de RenUI que CSS propio. Un bloque `<style>` debe justificar qué no ofrece la biblioteca.
 - Usa `asset()` de SvelteKit para recursos locales.
 - Prefiere demostraciones pequeñas con estados vacíos, validación y feedback observables.
@@ -23,6 +23,14 @@ Sigue la instalación del [README](./README.md). Conserva SvelteKit, Svelte 5 ru
 - Mantén los ejemplos copiables y sus imports válidos para el paquete publicado.
 - No dependas de servicios de imágenes externos para una demostración esencial.
 - Actualiza la documentación que describa el comportamiento modificado.
+
+### Añadir contenido
+
+- **Una demo.** Crea `src/lib/demos/<página>/<Nombre>.svelte` y nómbrala en una sección de `src/lib/docs/pages/<página>.ts`. Con `frame: true` se abre a pantalla completa en un iframe: es lo que necesitan los marcos de aplicación.
+- **Las variantes de un componente.** Escribe `Playground.svelte` con `{...props}` y enumera en `play` las props que se pueden cambiar. Sus opciones salen de la tabla de props de la página, así que no se repiten.
+- **Un componente.** Añade su página en `src/lib/docs/pages/` y su entrada en `navigation.ts`.
+- **Una pantalla de ejemplo.** Créala en `src/lib/demos/examples/` y añádela a `EXAMPLES` en `navigation.ts`. Solo merece la pena si enseña una composición que aún no está.
+- **Una página que cambia de dirección.** Anótala en `moved.ts` para no romper los enlaces antiguos.
 
 La estructura actual es suficiente para este sitio. Añade un archivo o abstracción cuando tenga una responsabilidad concreta; evita capas genéricas y páginas vacías para funciones futuras.
 

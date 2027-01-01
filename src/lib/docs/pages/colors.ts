@@ -1,6 +1,7 @@
 import type { Doc } from '../types';
 
 export default {
+	bare: true,
 	sections: [
 		{
 			id: 'roles',

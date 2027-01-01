@@ -11,6 +11,7 @@ export default {
 		en: ['A plain file field in a simple form'],
 		es: ['Un campo de archivo simple en un formulario sencillo']
 	},
+	play: ['multiple', 'disabled'],
 	sections: [
 		{
 			id: 'basic',
@@ -20,6 +21,15 @@ export default {
 				es: 'Guarda la lista con bind:files y limita el tipo y el tamaño. RenUI valida y muestra los archivos; subirlos corresponde a tu aplicación.'
 			},
 			demo: 'Basic'
+		},
+		{
+			id: 'checked',
+			title: { en: 'Your own rules', es: 'Tus propias reglas' },
+			text: {
+				en: 'validateFile returns what is wrong, or null. The file does not enter the list and oninvalid receives the message.',
+				es: 'validateFile devuelve qué está mal, o null. El archivo no entra en la lista y oninvalid recibe el mensaje.'
+			},
+			demo: 'Checked'
 		}
 	],
 	props: [

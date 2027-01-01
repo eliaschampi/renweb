@@ -17,6 +17,7 @@ export default {
 			'Acciones o enlaces dentro: usa Dialog o Dropdown'
 		]
 	},
+	play: ['color', 'placement'],
 	sections: [
 		{
 			id: 'basic',
@@ -44,6 +45,15 @@ export default {
 				es: 'Los controles deshabilitados no reciben eventos de puntero, así que el contenedor del tooltip sigue abriéndose. Di por qué no está disponible.'
 			},
 			demo: 'Disabled'
+		},
+		{
+			id: 'content',
+			title: { en: 'More than one line', es: 'Más de una línea' },
+			text: {
+				en: 'The content snippet replaces text. It is for reading only: what has to be pressed goes in a Dropdown.',
+				es: 'El snippet content reemplaza a text. Es solo para leer: lo que se pulsa va en un Dropdown.'
+			},
+			demo: 'Content'
 		}
 	],
 	props: [

@@ -17,6 +17,7 @@ export default {
 		en: ['Actions: use Button with an icon', 'People: use Avatar'],
 		es: ['Acciones: usa Button con icono', 'Personas: usa Avatar']
 	},
+	play: ['color', 'size'],
 	sections: [
 		{
 			id: 'basic',

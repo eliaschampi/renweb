@@ -3,6 +3,7 @@ import type { Doc } from '../types';
 
 export default {
 	importLine: `import { Skeleton } from '@renui/svelte';`,
+	bare: true,
 	use: {
 		en: ['Content whose shape you already know', 'Reducing layout jumps while data loads'],
 		es: ['Contenido cuya forma ya conoces', 'Reducir saltos de diseño mientras cargan datos']
@@ -11,6 +12,7 @@ export default {
 		en: ['Unknown layouts: use Loading', 'Tables: use the loading prop of Table'],
 		es: ['Disposiciones desconocidas: usa Loading', 'Tablas: usa la prop loading de Table']
 	},
+	play: ['shape'],
 	sections: [
 		{
 			id: 'basic',
@@ -20,6 +22,15 @@ export default {
 				es: 'Imita el contenido real: un círculo para un avatar y líneas para el texto. El brillo se detiene para quienes prefieren menos movimiento.'
 			},
 			demo: 'Basic'
+		},
+		{
+			id: 'card',
+			title: { en: 'The shape of what comes', es: 'La forma de lo que viene' },
+			text: {
+				en: 'Draw the same blocks that the content will have, so that nothing moves when it arrives.',
+				es: 'Dibuja los mismos bloques que tendrá el contenido, para que nada se mueva cuando llegue.'
+			},
+			demo: 'Card'
 		}
 	],
 	props: [

@@ -45,6 +45,7 @@ export default {
 		en: ['System notices: use Alert or Toaster'],
 		es: ['Avisos del sistema: usa Alert o Toaster']
 	},
+	play: ['align', 'variant', 'color', 'grouped'],
 	sections: [
 		{
 			id: 'basic',
@@ -54,6 +55,15 @@ export default {
 				es: 'MessageList se desplaza y toma la altura de su padre, así que dale una. Usa align end en tus propios mensajes, y name y time para dar contexto.'
 			},
 			demo: 'Basic'
+		},
+		{
+			id: 'variants',
+			title: { en: 'Everything a conversation has', es: 'Todo lo que tiene una conversación' },
+			text: {
+				en: 'grouped joins a message to the one before, outline and ghost set apart an assistant or a note of the system, footer holds what can be done, and busy shows that someone writes.',
+				es: 'grouped une un mensaje al anterior, outline y ghost distinguen a un asistente o una nota del sistema, footer guarda lo que se puede hacer y busy muestra que alguien escribe.'
+			},
+			demo: 'Variants'
 		}
 	],
 	props: [

@@ -17,6 +17,7 @@ export default {
 			'Un único interruptor: usa Button con pressed'
 		]
 	},
+	play: ['color', 'size', 'orientation', 'fullWidth', 'disabled'],
 	sections: [
 		{
 			id: 'basic',

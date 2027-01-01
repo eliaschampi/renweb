@@ -11,6 +11,7 @@ export default {
 		en: ['A fixed list of appointment slots. Use Select.'],
 		es: ['Una lista cerrada de turnos. Usa Select.']
 	},
+	play: ['color', 'size', 'clearable', 'required', 'disabled', 'error'],
 	sections: [
 		{
 			id: 'basic',

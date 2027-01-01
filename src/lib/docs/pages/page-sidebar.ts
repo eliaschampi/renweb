@@ -3,6 +3,7 @@ import type { Doc } from '../types';
 
 export default {
 	importLine: `import { PageSidebar } from '@renui/svelte';`,
+	bare: true,
 	use: {
 		en: [
 			'Filters beside a list',
@@ -25,7 +26,8 @@ export default {
 				en: 'PageSidebar holds both columns: the sidebar snippet and the page beside it. At 64rem and below the side becomes a drawer, and the component draws the button that opens it; bind:open to close the drawer once a choice is applied.',
 				es: 'PageSidebar contiene las dos columnas: el snippet sidebar y la página junto a él. A 64rem o menos, el lateral se convierte en un panel y el componente dibuja el botón que lo abre; enlaza open con bind para cerrarlo cuando se aplique una elección.'
 			},
-			demo: 'Filters'
+			demo: 'Filters',
+			frame: true
 		},
 		{
 			id: 'heading',

@@ -1,0 +1,23 @@
+/* Lo que comparten las páginas del sitio y las vistas previas. */
+
+/* Identidades medidas por RenUI (GUIDE §3). Sin declarar nada se ve la lavanda que trae. */
+:root[data-brand='raspberry'] {
+	--ren-brand-primary: oklch(47% 0.185 345);
+	--ren-brand-secondary: oklch(38% 0.03 345);
+	--ren-status-success: oklch(55% 0.12 160);
+	--ren-status-danger: oklch(59% 0.21 34);
+	--ren-status-info: oklch(53% 0.13 244);
+}
+
+:root[data-brand='orange'] {
+	--ren-brand-primary: oklch(70% 0.185 48);
+	--ren-brand-secondary: oklch(38% 0.03 48);
+	--ren-status-success: oklch(47% 0.09 172);
+	--ren-status-danger: oklch(50% 0.195 24);
+	--ren-status-info: oklch(53% 0.1 228);
+}
+
+/* El sitio se lee sobre un fondo liso; la luz de RenUI está solo detrás de sus componentes. */
+.stage {
+	background: var(--ren-ambient), var(--ren-color-canvas);
+}

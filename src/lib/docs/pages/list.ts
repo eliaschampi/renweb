@@ -53,6 +53,7 @@ export default {
 		en: ['Several columns to compare: use Table', 'Grids of items: use Card'],
 		es: ['Varias columnas para comparar: usa Table', 'Cuadrículas de elementos: usa Card']
 	},
+	play: ['color', 'size', 'maxHeight', 'disabled'],
 	sections: [
 		{
 			id: 'basic',
@@ -106,7 +107,7 @@ export default {
 		},
 		{
 			name: 'maxHeight',
-			type: 'ListMaxHeight',
+			type: "'sm' | 'md' | 'lg'",
 			text: { en: 'Caps the height and scrolls.', es: 'Limita la altura y desplaza.' }
 		},
 		{

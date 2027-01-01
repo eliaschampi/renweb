@@ -11,6 +11,7 @@ export default {
 		en: ['Long lists: use Select', 'Short labels in little space: use SegmentedControl'],
 		es: ['Listas largas: usa Select', 'Etiquetas cortas en poco espacio: usa SegmentedControl']
 	},
+	play: ['color', 'size', 'option', 'busy', 'disabled'],
 	sections: [
 		{
 			id: 'basic',

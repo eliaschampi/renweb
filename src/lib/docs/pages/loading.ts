@@ -11,6 +11,7 @@ export default {
 		en: ['Content with a known shape: use Skeleton', 'A button at work: use its loading prop'],
 		es: ['Contenido de forma conocida: usa Skeleton', 'Un botón trabajando: usa su prop loading']
 	},
+	play: ['color', 'size'],
 	sections: [
 		{
 			id: 'basic',

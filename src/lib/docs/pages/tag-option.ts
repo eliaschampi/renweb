@@ -11,6 +11,7 @@ export default {
 		en: ['Long lists: use Select', 'Equal segments: use SegmentedControl'],
 		es: ['Listas largas: usa Select', 'Segmentos iguales: usa SegmentedControl']
 	},
+	play: ['color', 'selected', 'disabled'],
 	sections: [
 		{
 			id: 'basic',

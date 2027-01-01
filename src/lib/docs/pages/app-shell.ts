@@ -66,11 +66,11 @@ export default {
 			id: 'shell',
 			title: { en: 'The application shell', es: 'El marco de la aplicación' },
 			text: {
-				en: 'AppShell draws the navigation column, its icon rail, the phone drawer, the sticky bar and main from items. The document scrolls, so scroll restoration and sticky positions behave like any page; --ren-sticky-top marks where the bar ends. The site you are reading uses it.',
-				es: 'AppShell dibuja la columna de navegación, su riel de iconos, el panel móvil, la barra fija y main a partir de items. El documento hace scroll, así que la restauración de posición y los elementos fijos funcionan como en cualquier página; --ren-sticky-top marca dónde termina la barra. El sitio que estás leyendo lo usa.'
+				en: 'AppShell draws the navigation column, its icon rail, the phone drawer, the sticky bar and main from items. The document scrolls, so scroll restoration and sticky positions behave like any page; --ren-sticky-top marks where the bar ends.',
+				es: 'AppShell dibuja la columna de navegación, su riel de iconos, el panel móvil, la barra fija y main a partir de items. El documento hace scroll, así que la restauración de posición y los elementos fijos funcionan como en cualquier página; --ren-sticky-top marca dónde termina la barra.'
 			},
 			demo: 'Shell',
-			preview: false
+			frame: true
 		},
 		{
 			id: 'groups',
@@ -80,7 +80,17 @@ export default {
 				es: 'Un elemento es un enlace (label, href, icon y, opcionalmente, current y badge) o un grupo (label, icon, items). Los grupos se abren en su sitio o junto al riel cuando se pliega con bind:rail, y las flechas recorren las páginas. Usa onnavigate solo si otro router de cliente necesita su propio manejador de enlaces.'
 			},
 			demo: 'Groups',
-			preview: false
+			frame: true
+		},
+		{
+			id: 'switcher',
+			title: { en: 'Change of workspace or account', es: 'Cambio de espacio o de cuenta' },
+			text: {
+				en: 'SidebarHeader is a button when it has something to do. Give it the props of a Dropdown trigger and it opens the menu, also from the folded rail.',
+				es: 'SidebarHeader es un botón cuando tiene algo que hacer. Dale las props del disparador de un Dropdown y abre el menú, también desde el riel plegado.'
+			},
+			demo: 'Switcher',
+			frame: true
 		}
 	],
 	props: [

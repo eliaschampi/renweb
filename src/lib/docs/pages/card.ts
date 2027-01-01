@@ -3,6 +3,7 @@ import type { Doc } from '../types';
 
 export default {
 	importLine: `import { Card } from '@renui/svelte';`,
+	bare: true,
 	use: {
 		en: [
 			'Grouping related information',
@@ -27,6 +28,7 @@ export default {
 			'Una tarea concreta sobre la página: usa Dialog'
 		]
 	},
+	play: ['color', 'lit', 'selected'],
 	sections: [
 		{
 			id: 'basic',
@@ -84,6 +86,15 @@ export default {
 				es: 'Selected marca la opción actual, ideal para elegir un plan. En una tarjeta con onclick fija aria-pressed; pulsa una tarjeta para probarlo.'
 			},
 			demo: 'Selected'
+		},
+		{
+			id: 'media',
+			title: { en: 'With a picture', es: 'Con una imagen' },
+			text: {
+				en: 'image takes an address and reserves its height; media takes whatever you draw.',
+				es: 'image recibe una dirección y reserva su alto; media recibe lo que tú dibujes.'
+			},
+			demo: 'Media'
 		}
 	],
 	props: [

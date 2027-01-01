@@ -27,6 +27,7 @@ export default {
 			'Procesos largos: usa una página completa'
 		]
 	},
+	play: ['size', 'persistent', 'busy', 'fullScreen'],
 	sections: [
 		{
 			id: 'basic',

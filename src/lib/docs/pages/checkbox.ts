@@ -11,6 +11,7 @@ export default {
 		en: ['Settings that apply at once: use Switch', 'One choice from several: use Radio'],
 		es: ['Ajustes que se aplican al momento: usa Switch', 'Una elección entre varias: usa Radio']
 	},
+	play: ['color', 'size', 'checked', 'indeterminate', 'disabled'],
 	sections: [
 		{
 			id: 'basic',

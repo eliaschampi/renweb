@@ -27,6 +27,7 @@ export default {
 			'Elegir una opción en un formulario: usa SegmentedControl o Select'
 		]
 	},
+	play: ['color', 'size', 'closable'],
 	sections: [
 		{
 			id: 'colors',

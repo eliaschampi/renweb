@@ -11,6 +11,7 @@ export default {
 		en: ['A status people must read: use Chip'],
 		es: ['Un estado que hay que leer: usa Chip']
 	},
+	play: ['status', 'pulse'],
 	sections: [
 		{
 			id: 'basic',

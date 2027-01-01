@@ -11,6 +11,7 @@ export default {
 		en: ['Nothing to show yet: use EmptyState', 'A failed action: use Alert or Toaster'],
 		es: ['Aún no hay nada que mostrar: usa EmptyState', 'Una acción fallida: usa Alert o Toaster']
 	},
+	play: ['status'],
 	sections: [
 		{
 			id: 'basic',
@@ -25,7 +26,7 @@ export default {
 	props: [
 		{
 			name: 'status',
-			type: 'number',
+			type: '400 | 404 | 500',
 			default: '500',
 			text: { en: 'HTTP status.', es: 'Estado HTTP.' }
 		},

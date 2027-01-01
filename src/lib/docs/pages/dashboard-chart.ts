@@ -11,6 +11,7 @@ export default {
 		en: ['Exact values people must read: use Table', 'One single number: use StatCard'],
 		es: ['Valores exactos que hay que leer: usa Table', 'Un solo número: usa StatCard']
 	},
+	play: ['color', 'valueFormat'],
 	sections: [
 		{
 			id: 'line',
@@ -54,7 +55,7 @@ export default {
 		},
 		{
 			name: 'color',
-			type: 'ChartColor',
+			type: "'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info'",
 			default: "'primary'",
 			text: { en: 'Color of a single series.', es: 'Color de una sola serie.' }
 		},
@@ -85,7 +86,7 @@ export default {
 		},
 		{
 			name: 'valueFormat',
-			type: 'ChartValueFormat',
+			type: "'number' | 'currency' | 'score' | 'ratio'",
 			default: "'number'",
 			text: { en: 'How values are written.', es: 'Cómo se escriben los valores.' }
 		},

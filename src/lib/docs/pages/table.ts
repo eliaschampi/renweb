@@ -3,6 +3,7 @@ import type { Doc } from '../types';
 
 export default {
 	importLine: `import { Table } from '@renui/svelte';`,
+	bare: true,
 	use: {
 		en: [
 			'Records people compare, sort through or act on',
@@ -27,6 +28,7 @@ export default {
 			'Maquetación: las tablas son solo para datos'
 		]
 	},
+	play: ['layout', 'compact', 'stripe', 'hover', 'search', 'selectable', 'pagination', 'loading'],
 	sections: [
 		{
 			id: 'basic',
@@ -63,6 +65,15 @@ export default {
 				es: 'Loading muestra filas skeleton con las mismas columnas, así la disposición no salta. NoDataText define el mensaje vacío. Alterna entre ambos aquí.'
 			},
 			demo: 'States'
+		},
+		{
+			id: 'totals',
+			title: { en: 'Totals and rows to press', es: 'Totales y filas que se pulsan' },
+			text: {
+				en: 'tfoot holds the cells of the last row. compact and stripe help to compare many numbers, and onrowclick makes the whole row open its detail.',
+				es: 'tfoot contiene las celdas de la última fila. compact y stripe ayudan a comparar muchos números, y onrowclick hace que toda la fila abra su detalle.'
+			},
+			demo: 'Totals'
 		}
 	],
 	props: [

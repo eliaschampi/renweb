@@ -2,7 +2,7 @@
 
 **[Explorar el sitio](https://eliaschampi.github.io/renweb/)** · [Biblioteca](https://github.com/eliaschampi/renui) · [npm](https://www.npmjs.com/package/@renui/svelte) · [Contribuir](./CONTRIBUTING.md)
 
-RenUI es una biblioteca open source de componentes **Svelte 5**, contratos TypeScript, tokens semánticos y clases de composición. Este repositorio contiene su sitio público: una introducción, una guía de instalación y ejemplos interactivos construidos con el paquete publicado en npm.
+RenUI es una biblioteca open source de componentes **Svelte 5**, contratos TypeScript, tokens semánticos y clases de composición. Este repositorio contiene su documentación pública: guía, fundamentos, una página por componente y pantallas completas que se pueden usar, construidas con el paquete publicado en npm.
 
 ## Usar RenUI en tu aplicación
 
@@ -34,14 +34,13 @@ Consulta [Empezar](https://eliaschampi.github.io/renweb/getting-started), la [re
 
 El sitio está en inglés en la raíz y en español bajo `/es`.
 
-| Sección     | Propósito                                                                  |
-| ----------- | -------------------------------------------------------------------------- |
-| Inicio      | Qué ofrece RenUI, instalación y una primera interacción                    |
-| Empezar     | Estilos, ejemplo copiable y control de apariencia                          |
-| Fundamentos | Colores, tipografía y layout, con los roles y clases de uso diario         |
-| Componentes | Catálogo y una página por componente: cuándo usarlo, demos, código y props |
-| Recetas     | Un formulario y una página de datos completos                              |
-| Apariencia  | Tema persistente y navegación compacta durante la visita                   |
+| Sección     | Propósito                                                                                |
+| ----------- | ---------------------------------------------------------------------------------------- |
+| Inicio      | Qué ofrece RenUI, su instalación y sus pantallas en vivo con tu marca                    |
+| Guía        | Primeros pasos, tema y marca, colores, tipografía y layout                               |
+| Componentes | Catálogo y una página por componente: variantes para probar, demos, código y props       |
+| Marcos      | `AppShell`, `Workspace`, `Toolbar` y `PageSidebar` a pantalla completa, también en móvil |
+| Ejemplos    | Nueve pantallas de una misma empresa: resumen, pedidos, archivos, editor, tienda…        |
 
 Los datos son ficticios. Los formularios permanecen en el navegador; no hay cuentas, envíos ni persistencia en un servidor.
 
@@ -124,15 +123,22 @@ src/params/                    Rutas válidas: idioma y secciones de documentaci
 src/lib/
   i18n.ts                      Idiomas, enlaces y tipo Text
   navigation.ts                Única fuente de páginas, grupos e iconos
-  site.ts                      Enlaces públicos, versión y formatos por idioma
-  demo.ts                      Datos ficticios de las recetas
-  highlight.ts                 Resaltado de código con utilidades de RenUI
+  moved.ts                     Direcciones antiguas y adónde llevan
+  brand.svelte.ts              Color de marca elegido durante la visita
+  light.css                    La luz tras el vidrio, en un solo tono; la guía enseña este fichero
+  Frame.svelte                 Pantalla completa en un iframe, con ancho de escritorio, tableta o móvil
   CodeBlock.svelte             Código seleccionable y copia
-  demos/                       Demos reales en inglés y glosario es.json
+  demos/<página>/              Demos reales en inglés; `Playground.svelte` prueba las variantes
+  demos/examples/              Las nueve pantallas y su marco común, `Shell.svelte`
+  demos/es.json                Glosario con el que se traducen todas
   demos-es/                    Generado, no se versiona
-  docs/                        Plantilla y páginas de documentación en datos
+  docs/pages/                  La prosa, las secciones y las props de cada página, en datos
+  docs/DocPage.svelte          La plantilla que las muestra
   server/docs.ts               Prosa y código: solo llegan como datos prerenderizados
 src/routes/[[lang=lang]]/      Todas las páginas, en ambos idiomas
+  (site)/                      Documentación: cabecera, índice y pie
+  preview/[slug]/[demo]/       Una demo sola, a pantalla completa
+  [moved=moved]/               Redirecciones
 ```
 
 Usamos Svelte 5 runes, TypeScript estricto y componentes, clases y tokens públicos de RenUI. No copiamos componentes internos de la biblioteca ni añadimos otro sistema CSS. Cada demo es un componente real, escrito una vez en inglés: la vista previa, el código mostrado y su versión en español salen del mismo fichero.
